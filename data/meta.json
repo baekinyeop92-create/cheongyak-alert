@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "runAt": "2026-12-01T09:00:11.280Z",
-  "today": "2026-12-01",
-  "prevRunAt": "2026-11-30T01:28:17.855Z",
+  "runAt": "2026-12-02T15:40:53.534Z",
+  "today": "2026-12-03",
+  "prevRunAt": "2026-12-01T09:00:11.280Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
   "lastSuccessAt": "2026-12-01T09:00:11.280Z",
   "lastSuccessToday": "2026-12-01",
@@ -11,16 +11,16 @@
       "label": "아파트",
       "status": "ok",
       "operation": "getAPTLttotPblancDetail",
-      "expected": 2965,
-      "fetched": 2965,
+      "expected": 2966,
+      "fetched": 2966,
       "pages": 6,
-      "inRegion": 1144,
+      "inRegion": 1145,
       "excluded": 0,
-      "inWindow": 60,
+      "inWindow": 61,
       "missing": 0,
-      "windowStart": "2026-10-17",
-      "lastOkToday": "2026-12-01",
-      "lastGoodExpected": 2965,
+      "windowStart": "2026-10-19",
+      "lastOkToday": "2026-12-03",
+      "lastGoodExpected": 2966,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -30,24 +30,19 @@
     },
     "remndr": {
       "label": "무순위·잔여",
-      "status": "ok",
+      "status": "error",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 1770,
-      "fetched": 1770,
-      "pages": 4,
-      "inRegion": 979,
+      "expected": 0,
+      "fetched": 0,
+      "pages": 1,
+      "inRegion": 0,
       "excluded": 0,
-      "inWindow": 70,
+      "inWindow": 0,
       "missing": 0,
-      "windowStart": "2026-10-17",
+      "windowStart": "2026-10-19",
       "lastOkToday": "2026-12-01",
       "lastGoodExpected": 1770,
-      "error": null,
-      "fill": {
-        "HOUSE_NM": 1,
-        "PBLANC_NO": 1,
-        "region": 1
-      }
+      "error": "API 총건수 0 (마지막 정상 1770) — 일시 장애로 보고 이번 수집은 건너뜀"
     },
     "opt": {
       "label": "임의공급",
@@ -60,8 +55,8 @@
       "excluded": 0,
       "inWindow": 75,
       "missing": 0,
-      "windowStart": "2026-10-17",
-      "lastOkToday": "2026-12-01",
+      "windowStart": "2026-10-19",
+      "lastOkToday": "2026-12-03",
       "lastGoodExpected": 718,
       "error": null,
       "fill": {
@@ -72,24 +67,19 @@
     },
     "urbty": {
       "label": "오피스텔·도시형",
-      "status": "ok",
+      "status": "error",
       "operation": "getUrbtyOfctlLttotPblancDetail",
-      "expected": 637,
-      "fetched": 637,
-      "pages": 2,
-      "inRegion": 435,
-      "excluded": 31,
-      "inWindow": 27,
+      "expected": 0,
+      "fetched": 0,
+      "pages": 1,
+      "inRegion": 0,
+      "excluded": 0,
+      "inWindow": 0,
       "missing": 0,
-      "windowStart": "2026-10-17",
+      "windowStart": "2026-10-19",
       "lastOkToday": "2026-12-01",
       "lastGoodExpected": 637,
-      "error": null,
-      "fill": {
-        "HOUSE_NM": 1,
-        "PBLANC_NO": 1,
-        "region": 1
-      }
+      "error": "API 총건수 0 (마지막 정상 637) — 일시 장애로 보고 이번 수집은 건너뜀"
     },
     "lh": {
       "label": "LH 공고",
@@ -102,19 +92,19 @@
       "excluded": 11,
       "inWindow": 23,
       "missing": 3,
-      "windowStart": "2026-10-17",
-      "lastOkToday": "2026-12-01",
+      "windowStart": "2026-10-19",
+      "lastOkToday": "2026-12-03",
       "error": null
     }
   },
   "price": {
-    "calls": 28,
+    "calls": 11,
     "empty": 0,
     "errors": 0
   },
   "warnings": [],
   "newIds": [
-    "opt:2026940266:2026940266"
+    "apt:2026000618:2026000618"
   ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
@@ -126,17 +116,17 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-10-17",
+  "windowStart": "2026-10-19",
   "counts": {
-    "stored": 258,
+    "stored": 259,
     "dup": 15,
-    "visible": 243,
-    "active": 12,
-    "pass": 206,
+    "visible": 244,
+    "active": 5,
+    "pass": 207,
     "border": 1,
     "unknown": 11,
     "over": 25,
-    "activePass": 11
+    "activePass": 4
   },
   "market": {
     "status": "ok",
@@ -567,6 +557,30 @@
           "41287"
         ]
       },
+      "경기|의왕시": {
+        "n": 883,
+        "bands": {
+          "s": {
+            "n": 256,
+            "m2": 963
+          },
+          "m": {
+            "n": 537,
+            "m2": 902
+          },
+          "l": {
+            "n": 90,
+            "m2": 981
+          },
+          "all": {
+            "n": 883,
+            "m2": 919
+          }
+        },
+        "codes": [
+          "41430"
+        ]
+      },
       "서울|서초구": {
         "n": 704,
         "bands": {
@@ -833,30 +847,6 @@
           "41135"
         ]
       },
-      "경기|의왕시": {
-        "n": 883,
-        "bands": {
-          "s": {
-            "n": 256,
-            "m2": 963
-          },
-          "m": {
-            "n": 537,
-            "m2": 902
-          },
-          "l": {
-            "n": 90,
-            "m2": 981
-          },
-          "all": {
-            "n": 883,
-            "m2": 919
-          }
-        },
-        "codes": [
-          "41430"
-        ]
-      },
       "서울|중구": {
         "n": 274,
         "bands": {
@@ -1030,9 +1020,12 @@
     "missing": [],
     "failed": []
   },
-  "status": "ok",
+  "status": "degraded",
   "validation": {
-    "checkedAt": "2026-12-01T09:03:27.837Z",
-    "warnings": []
+    "checkedAt": "2026-12-02T15:41:12.046Z",
+    "warnings": [
+      "무순위·잔여 수집 실패(error): API 총건수 0 (마지막 정상 1770) — 일시 장애로 보고 이번 수집은 건너뜀 — 이 소스의 이번 실행 신규 공고가 빠졌을 수 있음. 다음 실행이 2026-10-19 이후를 다시 훑습니다.",
+      "오피스텔·도시형 수집 실패(error): API 총건수 0 (마지막 정상 637) — 일시 장애로 보고 이번 수집은 건너뜀 — 이 소스의 이번 실행 신규 공고가 빠졌을 수 있음. 다음 실행이 2026-10-19 이후를 다시 훑습니다."
+    ]
   }
 }
