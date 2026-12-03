@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "runAt": "2026-12-03T01:09:20.502Z",
-  "today": "2026-12-03",
-  "prevRunAt": "2026-12-02T15:40:53.534Z",
+  "runAt": "2026-12-03T20:13:36.225Z",
+  "today": "2026-12-04",
+  "prevRunAt": "2026-12-03T01:09:20.502Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-03T01:09:20.502Z",
-  "lastSuccessToday": "2026-12-03",
+  "lastSuccessAt": "2026-12-03T20:13:36.225Z",
+  "lastSuccessToday": "2026-12-04",
   "sources": {
     "apt": {
       "label": "아파트",
       "status": "ok",
       "operation": "getAPTLttotPblancDetail",
-      "expected": 2966,
-      "fetched": 2966,
+      "expected": 2968,
+      "fetched": 2968,
       "pages": 6,
-      "inRegion": 1145,
+      "inRegion": 1147,
       "excluded": 0,
-      "inWindow": 61,
+      "inWindow": 63,
       "missing": 0,
-      "windowStart": "2026-10-19",
-      "lastOkToday": "2026-12-03",
-      "lastGoodExpected": 2966,
+      "windowStart": "2026-10-20",
+      "lastOkToday": "2026-12-04",
+      "lastGoodExpected": 2968,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 74,
       "missing": 0,
-      "windowStart": "2026-10-19",
-      "lastOkToday": "2026-12-03",
+      "windowStart": "2026-10-20",
+      "lastOkToday": "2026-12-04",
       "lastGoodExpected": 1774,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 75,
       "missing": 0,
-      "windowStart": "2026-10-19",
-      "lastOkToday": "2026-12-03",
+      "windowStart": "2026-10-20",
+      "lastOkToday": "2026-12-04",
       "lastGoodExpected": 718,
       "error": null,
       "fill": {
@@ -74,16 +74,16 @@
       "label": "오피스텔·도시형",
       "status": "ok",
       "operation": "getUrbtyOfctlLttotPblancDetail",
-      "expected": 637,
-      "fetched": 637,
+      "expected": 638,
+      "fetched": 638,
       "pages": 2,
-      "inRegion": 435,
+      "inRegion": 436,
       "excluded": 31,
-      "inWindow": 27,
+      "inWindow": 28,
       "missing": 0,
-      "windowStart": "2026-10-19",
-      "lastOkToday": "2026-12-03",
-      "lastGoodExpected": 637,
+      "windowStart": "2026-10-20",
+      "lastOkToday": "2026-12-04",
+      "lastGoodExpected": 638,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -102,8 +102,8 @@
       "excluded": 11,
       "inWindow": 23,
       "missing": 3,
-      "windowStart": "2026-10-19",
-      "lastOkToday": "2026-12-03",
+      "windowStart": "2026-10-20",
+      "lastOkToday": "2026-12-04",
       "error": null
     }
   },
@@ -114,10 +114,9 @@
   },
   "warnings": [],
   "newIds": [
-    "remndr:2026930049:2026930049",
-    "remndr:2026910313:2026910313",
-    "remndr:2026910312:2026910312",
-    "remndr:2026910308:2026910308"
+    "apt:2026000619:2026000619",
+    "apt:2026000547:2026000547",
+    "urbty:2026950101:2026950101"
   ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
@@ -129,17 +128,17 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-10-19",
+  "windowStart": "2026-10-20",
   "counts": {
-    "stored": 263,
+    "stored": 266,
     "dup": 15,
-    "visible": 248,
-    "active": 9,
-    "pass": 209,
-    "border": 1,
+    "visible": 251,
+    "active": 12,
+    "pass": 211,
+    "border": 2,
     "unknown": 11,
     "over": 27,
-    "activePass": 6
+    "activePass": 8
   },
   "market": {
     "status": "ok",
@@ -448,6 +447,30 @@
           "41465"
         ]
       },
+      "서울|서초구": {
+        "n": 704,
+        "bands": {
+          "s": {
+            "n": 231,
+            "m2": 2231
+          },
+          "m": {
+            "n": 255,
+            "m2": 2963
+          },
+          "l": {
+            "n": 218,
+            "m2": 2186
+          },
+          "all": {
+            "n": 704,
+            "m2": 2558
+          }
+        },
+        "codes": [
+          "11650"
+        ]
+      },
       "경기|의정부시": {
         "n": 2724,
         "bands": {
@@ -594,30 +617,6 @@
           "41430"
         ]
       },
-      "서울|서초구": {
-        "n": 704,
-        "bands": {
-          "s": {
-            "n": 231,
-            "m2": 2231
-          },
-          "m": {
-            "n": 255,
-            "m2": 2963
-          },
-          "l": {
-            "n": 218,
-            "m2": 2186
-          },
-          "all": {
-            "n": 704,
-            "m2": 2558
-          }
-        },
-        "codes": [
-          "11650"
-        ]
-      },
       "서울|노원구": {
         "n": 3111,
         "bands": {
@@ -640,30 +639,6 @@
         },
         "codes": [
           "11350"
-        ]
-      },
-      "서울|강북구": {
-        "n": 567,
-        "bands": {
-          "s": {
-            "n": 234,
-            "m2": 1169
-          },
-          "m": {
-            "n": 267,
-            "m2": 942
-          },
-          "l": {
-            "n": 66,
-            "m2": 727
-          },
-          "all": {
-            "n": 567,
-            "m2": 969
-          }
-        },
-        "codes": [
-          "11305"
         ]
       },
       "서울|강서구": {
@@ -1035,7 +1010,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-03T01:09:58.013Z",
+    "checkedAt": "2026-12-03T20:13:56.861Z",
     "warnings": []
   }
 }
