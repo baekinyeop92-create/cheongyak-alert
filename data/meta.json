@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-02T15:40:53.534Z",
+  "runAt": "2026-12-03T01:09:20.502Z",
   "today": "2026-12-03",
-  "prevRunAt": "2026-12-01T09:00:11.280Z",
+  "prevRunAt": "2026-12-02T15:40:53.534Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-01T09:00:11.280Z",
-  "lastSuccessToday": "2026-12-01",
+  "lastSuccessAt": "2026-12-03T01:09:20.502Z",
+  "lastSuccessToday": "2026-12-03",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -30,19 +30,24 @@
     },
     "remndr": {
       "label": "무순위·잔여",
-      "status": "error",
+      "status": "ok",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 0,
-      "fetched": 0,
-      "pages": 1,
-      "inRegion": 0,
+      "expected": 1774,
+      "fetched": 1774,
+      "pages": 4,
+      "inRegion": 983,
       "excluded": 0,
-      "inWindow": 0,
+      "inWindow": 74,
       "missing": 0,
       "windowStart": "2026-10-19",
-      "lastOkToday": "2026-12-01",
-      "lastGoodExpected": 1770,
-      "error": "API 총건수 0 (마지막 정상 1770) — 일시 장애로 보고 이번 수집은 건너뜀"
+      "lastOkToday": "2026-12-03",
+      "lastGoodExpected": 1774,
+      "error": null,
+      "fill": {
+        "HOUSE_NM": 1,
+        "PBLANC_NO": 1,
+        "region": 1
+      }
     },
     "opt": {
       "label": "임의공급",
@@ -67,19 +72,24 @@
     },
     "urbty": {
       "label": "오피스텔·도시형",
-      "status": "error",
+      "status": "ok",
       "operation": "getUrbtyOfctlLttotPblancDetail",
-      "expected": 0,
-      "fetched": 0,
-      "pages": 1,
-      "inRegion": 0,
-      "excluded": 0,
-      "inWindow": 0,
+      "expected": 637,
+      "fetched": 637,
+      "pages": 2,
+      "inRegion": 435,
+      "excluded": 31,
+      "inWindow": 27,
       "missing": 0,
       "windowStart": "2026-10-19",
-      "lastOkToday": "2026-12-01",
+      "lastOkToday": "2026-12-03",
       "lastGoodExpected": 637,
-      "error": "API 총건수 0 (마지막 정상 637) — 일시 장애로 보고 이번 수집은 건너뜀"
+      "error": null,
+      "fill": {
+        "HOUSE_NM": 1,
+        "PBLANC_NO": 1,
+        "region": 1
+      }
     },
     "lh": {
       "label": "LH 공고",
@@ -98,13 +108,16 @@
     }
   },
   "price": {
-    "calls": 11,
+    "calls": 25,
     "empty": 0,
     "errors": 0
   },
   "warnings": [],
   "newIds": [
-    "apt:2026000618:2026000618"
+    "remndr:2026930049:2026930049",
+    "remndr:2026910313:2026910313",
+    "remndr:2026910312:2026910312",
+    "remndr:2026910308:2026910308"
   ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
@@ -118,15 +131,15 @@
   },
   "windowStart": "2026-10-19",
   "counts": {
-    "stored": 259,
+    "stored": 263,
     "dup": 15,
-    "visible": 244,
-    "active": 5,
-    "pass": 207,
+    "visible": 248,
+    "active": 9,
+    "pass": 209,
     "border": 1,
     "unknown": 11,
-    "over": 25,
-    "activePass": 4
+    "over": 27,
+    "activePass": 6
   },
   "market": {
     "status": "ok",
@@ -1020,12 +1033,9 @@
     "missing": [],
     "failed": []
   },
-  "status": "degraded",
+  "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-02T15:41:12.046Z",
-    "warnings": [
-      "무순위·잔여 수집 실패(error): API 총건수 0 (마지막 정상 1770) — 일시 장애로 보고 이번 수집은 건너뜀 — 이 소스의 이번 실행 신규 공고가 빠졌을 수 있음. 다음 실행이 2026-10-19 이후를 다시 훑습니다.",
-      "오피스텔·도시형 수집 실패(error): API 총건수 0 (마지막 정상 637) — 일시 장애로 보고 이번 수집은 건너뜀 — 이 소스의 이번 실행 신규 공고가 빠졌을 수 있음. 다음 실행이 2026-10-19 이후를 다시 훑습니다."
-    ]
+    "checkedAt": "2026-12-03T01:09:58.013Z",
+    "warnings": []
   }
 }
