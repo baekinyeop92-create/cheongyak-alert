@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-08T06:29:01.180Z",
-  "today": "2026-12-08",
-  "prevRunAt": "2026-12-07T01:18:03.587Z",
+  "runAt": "2026-12-09T04:09:29.500Z",
+  "today": "2026-12-09",
+  "prevRunAt": "2026-12-08T06:29:01.180Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-08T06:29:01.180Z",
-  "lastSuccessToday": "2026-12-08",
+  "lastSuccessAt": "2026-12-09T04:09:29.500Z",
+  "lastSuccessToday": "2026-12-09",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 66,
       "missing": 0,
-      "windowStart": "2026-10-24",
-      "lastOkToday": "2026-12-08",
+      "windowStart": "2026-10-25",
+      "lastOkToday": "2026-12-09",
       "lastGoodExpected": 2971,
       "error": null,
       "fill": {
@@ -32,16 +32,16 @@
       "label": "무순위·잔여",
       "status": "ok",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 1776,
-      "fetched": 1776,
+      "expected": 1778,
+      "fetched": 1778,
       "pages": 4,
-      "inRegion": 983,
+      "inRegion": 984,
       "excluded": 0,
-      "inWindow": 74,
+      "inWindow": 75,
       "missing": 0,
-      "windowStart": "2026-10-24",
-      "lastOkToday": "2026-12-08",
-      "lastGoodExpected": 1776,
+      "windowStart": "2026-10-25",
+      "lastOkToday": "2026-12-09",
+      "lastGoodExpected": 1778,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 75,
       "missing": 0,
-      "windowStart": "2026-10-24",
-      "lastOkToday": "2026-12-08",
+      "windowStart": "2026-10-25",
+      "lastOkToday": "2026-12-09",
       "lastGoodExpected": 719,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-10-24",
-      "lastOkToday": "2026-12-08",
+      "windowStart": "2026-10-25",
+      "lastOkToday": "2026-12-09",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -95,25 +95,27 @@
       "label": "LH 공고",
       "status": "ok",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 55,
-      "fetched": 55,
+      "expected": 53,
+      "fetched": 53,
       "pages": 4,
-      "inRegion": 55,
+      "inRegion": 53,
       "excluded": 11,
       "inWindow": 25,
       "missing": 3,
-      "windowStart": "2026-10-24",
-      "lastOkToday": "2026-12-08",
+      "windowStart": "2026-10-25",
+      "lastOkToday": "2026-12-09",
       "error": null
     }
   },
   "price": {
-    "calls": 24,
+    "calls": 21,
     "empty": 0,
     "errors": 0
   },
   "warnings": [],
-  "newIds": [],
+  "newIds": [
+    "remndr:2026910320:2026910320"
+  ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
     "apt:mdl": "getAPTLttotPblancMdl",
@@ -124,13 +126,13 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-10-24",
+  "windowStart": "2026-10-25",
   "counts": {
-    "stored": 273,
+    "stored": 274,
     "dup": 17,
-    "visible": 256,
-    "active": 13,
-    "pass": 215,
+    "visible": 257,
+    "active": 12,
+    "pass": 216,
     "border": 2,
     "unknown": 11,
     "over": 28,
@@ -1054,7 +1056,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-08T06:32:15.753Z",
+    "checkedAt": "2026-12-09T04:09:53.510Z",
     "warnings": []
   }
 }
