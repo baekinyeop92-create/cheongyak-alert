@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-09T04:09:29.500Z",
-  "today": "2026-12-09",
-  "prevRunAt": "2026-12-08T06:29:01.180Z",
+  "runAt": "2026-12-10T08:21:50.395Z",
+  "today": "2026-12-10",
+  "prevRunAt": "2026-12-09T04:09:29.500Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-09T04:09:29.500Z",
-  "lastSuccessToday": "2026-12-09",
+  "lastSuccessAt": "2026-12-10T08:21:50.395Z",
+  "lastSuccessToday": "2026-12-10",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 66,
       "missing": 0,
-      "windowStart": "2026-10-25",
-      "lastOkToday": "2026-12-09",
+      "windowStart": "2026-10-26",
+      "lastOkToday": "2026-12-10",
       "lastGoodExpected": 2971,
       "error": null,
       "fill": {
@@ -32,16 +32,16 @@
       "label": "무순위·잔여",
       "status": "ok",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 1778,
-      "fetched": 1778,
+      "expected": 1779,
+      "fetched": 1779,
       "pages": 4,
-      "inRegion": 984,
+      "inRegion": 985,
       "excluded": 0,
-      "inWindow": 75,
+      "inWindow": 76,
       "missing": 0,
-      "windowStart": "2026-10-25",
-      "lastOkToday": "2026-12-09",
-      "lastGoodExpected": 1778,
+      "windowStart": "2026-10-26",
+      "lastOkToday": "2026-12-10",
+      "lastGoodExpected": 1779,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -53,16 +53,16 @@
       "label": "임의공급",
       "status": "ok",
       "operation": "getOPTLttotPblancDetail",
-      "expected": 719,
-      "fetched": 719,
+      "expected": 720,
+      "fetched": 720,
       "pages": 2,
-      "inRegion": 511,
+      "inRegion": 512,
       "excluded": 0,
-      "inWindow": 75,
+      "inWindow": 76,
       "missing": 0,
-      "windowStart": "2026-10-25",
-      "lastOkToday": "2026-12-09",
-      "lastGoodExpected": 719,
+      "windowStart": "2026-10-26",
+      "lastOkToday": "2026-12-10",
+      "lastGoodExpected": 720,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-10-25",
-      "lastOkToday": "2026-12-09",
+      "windowStart": "2026-10-26",
+      "lastOkToday": "2026-12-10",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -95,26 +95,28 @@
       "label": "LH 공고",
       "status": "ok",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 53,
-      "fetched": 53,
+      "expected": 54,
+      "fetched": 54,
       "pages": 4,
-      "inRegion": 53,
+      "inRegion": 54,
       "excluded": 11,
-      "inWindow": 25,
+      "inWindow": 26,
       "missing": 3,
-      "windowStart": "2026-10-25",
-      "lastOkToday": "2026-12-09",
+      "windowStart": "2026-10-26",
+      "lastOkToday": "2026-12-10",
       "error": null
     }
   },
   "price": {
-    "calls": 21,
+    "calls": 19,
     "empty": 0,
     "errors": 0
   },
   "warnings": [],
   "newIds": [
-    "remndr:2026910320:2026910320"
+    "remndr:2026910315:2026910315",
+    "opt:2026940269:2026940269",
+    "lh:0000061218"
   ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
@@ -126,17 +128,17 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-10-25",
+  "windowStart": "2026-10-26",
   "counts": {
-    "stored": 274,
+    "stored": 277,
     "dup": 17,
-    "visible": 257,
-    "active": 12,
-    "pass": 216,
+    "visible": 260,
+    "active": 14,
+    "pass": 218,
     "border": 2,
-    "unknown": 11,
+    "unknown": 12,
     "over": 28,
-    "activePass": 10
+    "activePass": 12
   },
   "market": {
     "status": "ok",
@@ -1056,7 +1058,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-09T04:09:53.510Z",
+    "checkedAt": "2026-12-10T08:22:10.222Z",
     "warnings": []
   }
 }
