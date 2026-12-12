@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "runAt": "2026-12-11T09:47:07.503Z",
-  "today": "2026-12-11",
-  "prevRunAt": "2026-12-10T08:21:50.395Z",
+  "runAt": "2026-12-12T10:10:58.497Z",
+  "today": "2026-12-12",
+  "prevRunAt": "2026-12-11T09:47:07.503Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-11T09:47:07.503Z",
-  "lastSuccessToday": "2026-12-11",
+  "lastSuccessAt": "2026-12-12T10:10:58.497Z",
+  "lastSuccessToday": "2026-12-12",
   "sources": {
     "apt": {
       "label": "아파트",
       "status": "ok",
       "operation": "getAPTLttotPblancDetail",
-      "expected": 2971,
-      "fetched": 2971,
+      "expected": 2979,
+      "fetched": 2979,
       "pages": 6,
-      "inRegion": 1150,
+      "inRegion": 1153,
       "excluded": 0,
-      "inWindow": 66,
+      "inWindow": 69,
       "missing": 0,
-      "windowStart": "2026-10-27",
-      "lastOkToday": "2026-12-11",
-      "lastGoodExpected": 2971,
+      "windowStart": "2026-10-28",
+      "lastOkToday": "2026-12-12",
+      "lastGoodExpected": 2979,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -32,16 +32,16 @@
       "label": "무순위·잔여",
       "status": "ok",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 1782,
-      "fetched": 1782,
+      "expected": 1783,
+      "fetched": 1783,
       "pages": 4,
       "inRegion": 986,
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-10-27",
-      "lastOkToday": "2026-12-11",
-      "lastGoodExpected": 1782,
+      "windowStart": "2026-10-28",
+      "lastOkToday": "2026-12-12",
+      "lastGoodExpected": 1783,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-10-27",
-      "lastOkToday": "2026-12-11",
+      "windowStart": "2026-10-28",
+      "lastOkToday": "2026-12-12",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-10-27",
-      "lastOkToday": "2026-12-11",
+      "windowStart": "2026-10-28",
+      "lastOkToday": "2026-12-12",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -95,28 +95,28 @@
       "label": "LH 공고",
       "status": "ok",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 55,
-      "fetched": 55,
+      "expected": 54,
+      "fetched": 54,
       "pages": 4,
-      "inRegion": 55,
-      "excluded": 11,
+      "inRegion": 54,
+      "excluded": 10,
       "inWindow": 27,
       "missing": 3,
-      "windowStart": "2026-10-27",
-      "lastOkToday": "2026-12-11",
+      "windowStart": "2026-10-28",
+      "lastOkToday": "2026-12-12",
       "error": null
     }
   },
   "price": {
-    "calls": 21,
+    "calls": 23,
     "empty": 0,
     "errors": 0
   },
   "warnings": [],
   "newIds": [
-    "remndr:2026910314:2026910314",
-    "opt:2026940273:2026940273",
-    "lh:0000061220"
+    "apt:2026000644:2026000644",
+    "apt:2026000635:2026000635",
+    "apt:2026000610:2026000610"
   ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
@@ -128,17 +128,17 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-10-27",
+  "windowStart": "2026-10-28",
   "counts": {
-    "stored": 280,
-    "dup": 17,
-    "visible": 263,
-    "active": 14,
-    "pass": 220,
+    "stored": 283,
+    "dup": 18,
+    "visible": 265,
+    "active": 16,
+    "pass": 223,
     "border": 2,
-    "unknown": 13,
+    "unknown": 12,
     "over": 28,
-    "activePass": 12
+    "activePass": 15
   },
   "market": {
     "status": "ok",
@@ -593,6 +593,32 @@
           "41287"
         ]
       },
+      "경기|성남시": {
+        "n": 2996,
+        "bands": {
+          "s": {
+            "n": 1388,
+            "m2": 2171
+          },
+          "m": {
+            "n": 1076,
+            "m2": 1855
+          },
+          "l": {
+            "n": 532,
+            "m2": 1630
+          },
+          "all": {
+            "n": 2996,
+            "m2": 1908
+          }
+        },
+        "codes": [
+          "41131",
+          "41133",
+          "41135"
+        ]
+      },
       "경기|의왕시": {
         "n": 904,
         "bands": {
@@ -639,30 +665,6 @@
         },
         "codes": [
           "11500"
-        ]
-      },
-      "경기|군포시": {
-        "n": 2629,
-        "bands": {
-          "s": {
-            "n": 1622,
-            "m2": 751
-          },
-          "m": {
-            "n": 592,
-            "m2": 680
-          },
-          "l": {
-            "n": 415,
-            "m2": 664
-          },
-          "all": {
-            "n": 2629,
-            "m2": 718
-          }
-        },
-        "codes": [
-          "41410"
         ]
       },
       "경기|안성시": {
@@ -809,30 +811,28 @@
           "41210"
         ]
       },
-      "경기|성남시": {
-        "n": 2996,
+      "경기|군포시": {
+        "n": 2629,
         "bands": {
           "s": {
-            "n": 1388,
-            "m2": 2171
+            "n": 1622,
+            "m2": 751
           },
           "m": {
-            "n": 1076,
-            "m2": 1855
+            "n": 592,
+            "m2": 680
           },
           "l": {
-            "n": 532,
-            "m2": 1630
+            "n": 415,
+            "m2": 664
           },
           "all": {
-            "n": 2996,
-            "m2": 1908
+            "n": 2629,
+            "m2": 718
           }
         },
         "codes": [
-          "41131",
-          "41133",
-          "41135"
+          "41410"
         ]
       },
       "서울|관악구": {
@@ -859,30 +859,6 @@
           "11620"
         ]
       },
-      "서울|중구": {
-        "n": 287,
-        "bands": {
-          "s": {
-            "n": 140,
-            "m2": 1840
-          },
-          "m": {
-            "n": 102,
-            "m2": 1921
-          },
-          "l": {
-            "n": 45,
-            "m2": 1610
-          },
-          "all": {
-            "n": 287,
-            "m2": 1754
-          }
-        },
-        "codes": [
-          "11140"
-        ]
-      },
       "경기|안양시": {
         "n": 3708,
         "bands": {
@@ -906,6 +882,30 @@
         "codes": [
           "41171",
           "41173"
+        ]
+      },
+      "서울|중구": {
+        "n": 287,
+        "bands": {
+          "s": {
+            "n": 140,
+            "m2": 1840
+          },
+          "m": {
+            "n": 102,
+            "m2": 1921
+          },
+          "l": {
+            "n": 45,
+            "m2": 1610
+          },
+          "all": {
+            "n": 287,
+            "m2": 1754
+          }
+        },
+        "codes": [
+          "11140"
         ]
       },
       "서울|구로구": {
@@ -1082,7 +1082,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-11T09:47:44.853Z",
+    "checkedAt": "2026-12-12T10:11:26.436Z",
     "warnings": []
   }
 }
