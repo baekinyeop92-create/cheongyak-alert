@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-12T10:10:58.497Z",
-  "today": "2026-12-12",
-  "prevRunAt": "2026-12-11T09:47:07.503Z",
+  "runAt": "2026-12-13T07:59:58.282Z",
+  "today": "2026-12-13",
+  "prevRunAt": "2026-12-12T10:10:58.497Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-12T10:10:58.497Z",
-  "lastSuccessToday": "2026-12-12",
+  "lastSuccessAt": "2026-12-13T07:59:58.282Z",
+  "lastSuccessToday": "2026-12-13",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 69,
       "missing": 0,
-      "windowStart": "2026-10-28",
-      "lastOkToday": "2026-12-12",
+      "windowStart": "2026-10-29",
+      "lastOkToday": "2026-12-13",
       "lastGoodExpected": 2979,
       "error": null,
       "fill": {
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-10-28",
-      "lastOkToday": "2026-12-12",
+      "windowStart": "2026-10-29",
+      "lastOkToday": "2026-12-13",
       "lastGoodExpected": 1783,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-10-28",
-      "lastOkToday": "2026-12-12",
+      "windowStart": "2026-10-29",
+      "lastOkToday": "2026-12-13",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-10-28",
-      "lastOkToday": "2026-12-12",
+      "windowStart": "2026-10-29",
+      "lastOkToday": "2026-12-13",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -95,15 +95,15 @@
       "label": "LH 공고",
       "status": "ok",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 54,
-      "fetched": 54,
+      "expected": 49,
+      "fetched": 49,
       "pages": 4,
-      "inRegion": 54,
+      "inRegion": 49,
       "excluded": 10,
       "inWindow": 27,
       "missing": 3,
-      "windowStart": "2026-10-28",
-      "lastOkToday": "2026-12-12",
+      "windowStart": "2026-10-29",
+      "lastOkToday": "2026-12-13",
       "error": null
     }
   },
@@ -113,11 +113,7 @@
     "errors": 0
   },
   "warnings": [],
-  "newIds": [
-    "apt:2026000644:2026000644",
-    "apt:2026000635:2026000635",
-    "apt:2026000610:2026000610"
-  ],
+  "newIds": [],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
     "apt:mdl": "getAPTLttotPblancMdl",
@@ -128,7 +124,7 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-10-28",
+  "windowStart": "2026-10-29",
   "counts": {
     "stored": 283,
     "dup": 18,
@@ -643,54 +639,6 @@
           "41430"
         ]
       },
-      "서울|강서구": {
-        "n": 1786,
-        "bands": {
-          "s": {
-            "n": 946,
-            "m2": 1576
-          },
-          "m": {
-            "n": 663,
-            "m2": 1271
-          },
-          "l": {
-            "n": 177,
-            "m2": 1087
-          },
-          "all": {
-            "n": 1786,
-            "m2": 1415
-          }
-        },
-        "codes": [
-          "11500"
-        ]
-      },
-      "경기|안성시": {
-        "n": 1004,
-        "bands": {
-          "s": {
-            "n": 570,
-            "m2": 229
-          },
-          "m": {
-            "n": 401,
-            "m2": 322
-          },
-          "l": {
-            "n": 33,
-            "m2": 280
-          },
-          "all": {
-            "n": 1004,
-            "m2": 252
-          }
-        },
-        "codes": [
-          "41550"
-        ]
-      },
       "경기|이천시": {
         "n": 965,
         "bands": {
@@ -1082,7 +1030,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-12T10:11:26.436Z",
+    "checkedAt": "2026-12-13T08:00:28.107Z",
     "warnings": []
   }
 }
