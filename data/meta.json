@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-13T07:59:58.282Z",
-  "today": "2026-12-13",
-  "prevRunAt": "2026-12-12T10:10:58.497Z",
+  "runAt": "2026-12-14T08:38:45.656Z",
+  "today": "2026-12-14",
+  "prevRunAt": "2026-12-13T07:59:58.282Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-13T07:59:58.282Z",
-  "lastSuccessToday": "2026-12-13",
+  "lastSuccessAt": "2026-12-14T08:38:45.656Z",
+  "lastSuccessToday": "2026-12-14",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 69,
       "missing": 0,
-      "windowStart": "2026-10-29",
-      "lastOkToday": "2026-12-13",
+      "windowStart": "2026-10-30",
+      "lastOkToday": "2026-12-14",
       "lastGoodExpected": 2979,
       "error": null,
       "fill": {
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-10-29",
-      "lastOkToday": "2026-12-13",
+      "windowStart": "2026-10-30",
+      "lastOkToday": "2026-12-14",
       "lastGoodExpected": 1783,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-10-29",
-      "lastOkToday": "2026-12-13",
+      "windowStart": "2026-10-30",
+      "lastOkToday": "2026-12-14",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-10-29",
-      "lastOkToday": "2026-12-13",
+      "windowStart": "2026-10-30",
+      "lastOkToday": "2026-12-14",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -95,15 +95,15 @@
       "label": "LH 공고",
       "status": "ok",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 49,
-      "fetched": 49,
+      "expected": 52,
+      "fetched": 52,
       "pages": 4,
-      "inRegion": 49,
+      "inRegion": 52,
       "excluded": 10,
-      "inWindow": 27,
+      "inWindow": 30,
       "missing": 3,
-      "windowStart": "2026-10-29",
-      "lastOkToday": "2026-12-13",
+      "windowStart": "2026-10-30",
+      "lastOkToday": "2026-12-14",
       "error": null
     }
   },
@@ -113,7 +113,11 @@
     "errors": 0
   },
   "warnings": [],
-  "newIds": [],
+  "newIds": [
+    "lh:0000061233",
+    "lh:0000061232",
+    "lh:0000061230"
+  ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
     "apt:mdl": "getAPTLttotPblancMdl",
@@ -124,10 +128,10 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-10-29",
+  "windowStart": "2026-10-30",
   "counts": {
-    "stored": 283,
-    "dup": 18,
+    "stored": 286,
+    "dup": 21,
     "visible": 265,
     "active": 16,
     "pass": 223,
@@ -639,30 +643,6 @@
           "41430"
         ]
       },
-      "경기|이천시": {
-        "n": 965,
-        "bands": {
-          "s": {
-            "n": 352,
-            "m2": 225
-          },
-          "m": {
-            "n": 586,
-            "m2": 390
-          },
-          "l": {
-            "n": 27,
-            "m2": 308
-          },
-          "all": {
-            "n": 965,
-            "m2": 288
-          }
-        },
-        "codes": [
-          "41500"
-        ]
-      },
       "경기|김포시": {
         "n": 2208,
         "bands": {
@@ -757,6 +737,30 @@
         },
         "codes": [
           "41210"
+        ]
+      },
+      "경기|이천시": {
+        "n": 965,
+        "bands": {
+          "s": {
+            "n": 352,
+            "m2": 225
+          },
+          "m": {
+            "n": 586,
+            "m2": 390
+          },
+          "l": {
+            "n": 27,
+            "m2": 308
+          },
+          "all": {
+            "n": 965,
+            "m2": 288
+          }
+        },
+        "codes": [
+          "41500"
         ]
       },
       "경기|군포시": {
@@ -1030,7 +1034,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-13T08:00:28.107Z",
+    "checkedAt": "2026-12-14T08:39:12.422Z",
     "warnings": []
   }
 }
