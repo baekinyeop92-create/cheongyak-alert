@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-15T14:43:32.898Z",
-  "today": "2026-12-15",
-  "prevRunAt": "2026-12-14T08:38:45.656Z",
+  "runAt": "2026-12-16T08:57:06.863Z",
+  "today": "2026-12-16",
+  "prevRunAt": "2026-12-15T14:43:32.898Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-15T14:43:32.898Z",
-  "lastSuccessToday": "2026-12-15",
+  "lastSuccessAt": "2026-12-16T08:57:06.863Z",
+  "lastSuccessToday": "2026-12-16",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 69,
       "missing": 0,
-      "windowStart": "2026-10-31",
-      "lastOkToday": "2026-12-15",
+      "windowStart": "2026-11-01",
+      "lastOkToday": "2026-12-16",
       "lastGoodExpected": 2979,
       "error": null,
       "fill": {
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-10-31",
-      "lastOkToday": "2026-12-15",
+      "windowStart": "2026-11-01",
+      "lastOkToday": "2026-12-16",
       "lastGoodExpected": 1783,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-10-31",
-      "lastOkToday": "2026-12-15",
+      "windowStart": "2026-11-01",
+      "lastOkToday": "2026-12-16",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-10-31",
-      "lastOkToday": "2026-12-15",
+      "windowStart": "2026-11-01",
+      "lastOkToday": "2026-12-16",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -102,13 +102,13 @@
       "excluded": 10,
       "inWindow": 30,
       "missing": 3,
-      "windowStart": "2026-10-31",
-      "lastOkToday": "2026-12-15",
+      "windowStart": "2026-11-01",
+      "lastOkToday": "2026-12-16",
       "error": null
     }
   },
   "price": {
-    "calls": 20,
+    "calls": 18,
     "empty": 0,
     "errors": 0
   },
@@ -124,17 +124,17 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-10-31",
+  "windowStart": "2026-11-01",
   "counts": {
     "stored": 286,
     "dup": 21,
     "visible": 265,
-    "active": 13,
+    "active": 9,
     "pass": 223,
     "border": 2,
     "unknown": 12,
     "over": 28,
-    "activePass": 12
+    "activePass": 8
   },
   "market": {
     "status": "ok",
@@ -1030,7 +1030,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-15T14:46:02.201Z",
+    "checkedAt": "2026-12-16T08:57:29.323Z",
     "warnings": []
   }
 }
