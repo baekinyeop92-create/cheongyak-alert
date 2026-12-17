@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "runAt": "2026-12-17T00:58:09.842Z",
-  "today": "2026-12-17",
-  "prevRunAt": "2026-12-16T08:57:06.863Z",
+  "runAt": "2026-12-17T22:53:47.145Z",
+  "today": "2026-12-18",
+  "prevRunAt": "2026-12-17T00:58:09.842Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-17T00:58:09.842Z",
-  "lastSuccessToday": "2026-12-17",
+  "lastSuccessAt": "2026-12-17T22:53:47.145Z",
+  "lastSuccessToday": "2026-12-18",
   "sources": {
     "apt": {
       "label": "아파트",
       "status": "ok",
       "operation": "getAPTLttotPblancDetail",
-      "expected": 2980,
-      "fetched": 2980,
+      "expected": 2984,
+      "fetched": 2984,
       "pages": 6,
-      "inRegion": 1153,
+      "inRegion": 1156,
       "excluded": 0,
-      "inWindow": 69,
+      "inWindow": 72,
       "missing": 0,
-      "windowStart": "2026-11-02",
-      "lastOkToday": "2026-12-17",
-      "lastGoodExpected": 2980,
+      "windowStart": "2026-11-03",
+      "lastOkToday": "2026-12-18",
+      "lastGoodExpected": 2984,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -32,16 +32,16 @@
       "label": "무순위·잔여",
       "status": "ok",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 1783,
-      "fetched": 1783,
+      "expected": 1784,
+      "fetched": 1784,
       "pages": 4,
       "inRegion": 986,
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-11-02",
-      "lastOkToday": "2026-12-17",
-      "lastGoodExpected": 1783,
+      "windowStart": "2026-11-03",
+      "lastOkToday": "2026-12-18",
+      "lastGoodExpected": 1784,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-11-02",
-      "lastOkToday": "2026-12-17",
+      "windowStart": "2026-11-03",
+      "lastOkToday": "2026-12-18",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-11-02",
-      "lastOkToday": "2026-12-17",
+      "windowStart": "2026-11-03",
+      "lastOkToday": "2026-12-18",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -102,8 +102,8 @@
       "excluded": 10,
       "inWindow": 30,
       "missing": 3,
-      "windowStart": "2026-11-02",
-      "lastOkToday": "2026-12-17",
+      "windowStart": "2026-11-03",
+      "lastOkToday": "2026-12-18",
       "error": null
     }
   },
@@ -113,7 +113,11 @@
     "errors": 0
   },
   "warnings": [],
-  "newIds": [],
+  "newIds": [
+    "apt:2026000646:2026000646",
+    "apt:2026000645:2026000645",
+    "apt:2026000640:2026000640"
+  ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
     "apt:mdl": "getAPTLttotPblancMdl",
@@ -124,13 +128,13 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-11-02",
+  "windowStart": "2026-11-03",
   "counts": {
-    "stored": 286,
+    "stored": 289,
     "dup": 21,
-    "visible": 265,
-    "active": 9,
-    "pass": 223,
+    "visible": 268,
+    "active": 8,
+    "pass": 226,
     "border": 2,
     "unknown": 12,
     "over": 28,
@@ -880,30 +884,6 @@
           "11530"
         ]
       },
-      "경기|과천시": {
-        "n": 117,
-        "bands": {
-          "s": {
-            "n": 36,
-            "m2": 3470
-          },
-          "m": {
-            "n": 61,
-            "m2": 2884
-          },
-          "l": {
-            "n": 20,
-            "m2": 2160
-          },
-          "all": {
-            "n": 117,
-            "m2": 2930
-          }
-        },
-        "codes": [
-          "41290"
-        ]
-      },
       "서울|송파구": {
         "n": 1529,
         "bands": {
@@ -1030,7 +1010,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-17T00:58:36.843Z",
+    "checkedAt": "2026-12-17T22:54:13.539Z",
     "warnings": []
   }
 }
