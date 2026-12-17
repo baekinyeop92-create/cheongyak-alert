@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "runAt": "2026-12-16T08:57:06.863Z",
-  "today": "2026-12-16",
-  "prevRunAt": "2026-12-15T14:43:32.898Z",
+  "runAt": "2026-12-17T00:58:09.842Z",
+  "today": "2026-12-17",
+  "prevRunAt": "2026-12-16T08:57:06.863Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-16T08:57:06.863Z",
-  "lastSuccessToday": "2026-12-16",
+  "lastSuccessAt": "2026-12-17T00:58:09.842Z",
+  "lastSuccessToday": "2026-12-17",
   "sources": {
     "apt": {
       "label": "아파트",
       "status": "ok",
       "operation": "getAPTLttotPblancDetail",
-      "expected": 2979,
-      "fetched": 2979,
+      "expected": 2980,
+      "fetched": 2980,
       "pages": 6,
       "inRegion": 1153,
       "excluded": 0,
       "inWindow": 69,
       "missing": 0,
-      "windowStart": "2026-11-01",
-      "lastOkToday": "2026-12-16",
-      "lastGoodExpected": 2979,
+      "windowStart": "2026-11-02",
+      "lastOkToday": "2026-12-17",
+      "lastGoodExpected": 2980,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-11-01",
-      "lastOkToday": "2026-12-16",
+      "windowStart": "2026-11-02",
+      "lastOkToday": "2026-12-17",
       "lastGoodExpected": 1783,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-11-01",
-      "lastOkToday": "2026-12-16",
+      "windowStart": "2026-11-02",
+      "lastOkToday": "2026-12-17",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-11-01",
-      "lastOkToday": "2026-12-16",
+      "windowStart": "2026-11-02",
+      "lastOkToday": "2026-12-17",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -102,8 +102,8 @@
       "excluded": 10,
       "inWindow": 30,
       "missing": 3,
-      "windowStart": "2026-11-01",
-      "lastOkToday": "2026-12-16",
+      "windowStart": "2026-11-02",
+      "lastOkToday": "2026-12-17",
       "error": null
     }
   },
@@ -124,7 +124,7 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-11-01",
+  "windowStart": "2026-11-02",
   "counts": {
     "stored": 286,
     "dup": 21,
@@ -1030,7 +1030,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-16T08:57:29.323Z",
+    "checkedAt": "2026-12-17T00:58:36.843Z",
     "warnings": []
   }
 }
