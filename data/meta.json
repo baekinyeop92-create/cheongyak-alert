@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "runAt": "2026-12-17T22:53:47.145Z",
-  "today": "2026-12-18",
-  "prevRunAt": "2026-12-17T00:58:09.842Z",
+  "runAt": "2026-12-18T22:53:19.730Z",
+  "today": "2026-12-19",
+  "prevRunAt": "2026-12-17T22:53:47.145Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-17T22:53:47.145Z",
-  "lastSuccessToday": "2026-12-18",
+  "lastSuccessAt": "2026-12-18T22:53:19.730Z",
+  "lastSuccessToday": "2026-12-19",
   "sources": {
     "apt": {
       "label": "아파트",
       "status": "ok",
       "operation": "getAPTLttotPblancDetail",
-      "expected": 2984,
-      "fetched": 2984,
+      "expected": 2991,
+      "fetched": 2991,
       "pages": 6,
-      "inRegion": 1156,
+      "inRegion": 1158,
       "excluded": 0,
-      "inWindow": 72,
+      "inWindow": 74,
       "missing": 0,
-      "windowStart": "2026-11-03",
-      "lastOkToday": "2026-12-18",
-      "lastGoodExpected": 2984,
+      "windowStart": "2026-11-04",
+      "lastOkToday": "2026-12-19",
+      "lastGoodExpected": 2991,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -32,16 +32,16 @@
       "label": "무순위·잔여",
       "status": "ok",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 1784,
-      "fetched": 1784,
+      "expected": 1785,
+      "fetched": 1785,
       "pages": 4,
-      "inRegion": 986,
+      "inRegion": 987,
       "excluded": 0,
-      "inWindow": 77,
+      "inWindow": 78,
       "missing": 0,
-      "windowStart": "2026-11-03",
-      "lastOkToday": "2026-12-18",
-      "lastGoodExpected": 1784,
+      "windowStart": "2026-11-04",
+      "lastOkToday": "2026-12-19",
+      "lastGoodExpected": 1785,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-11-03",
-      "lastOkToday": "2026-12-18",
+      "windowStart": "2026-11-04",
+      "lastOkToday": "2026-12-19",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-11-03",
-      "lastOkToday": "2026-12-18",
+      "windowStart": "2026-11-04",
+      "lastOkToday": "2026-12-19",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -100,23 +100,24 @@
       "pages": 4,
       "inRegion": 51,
       "excluded": 10,
-      "inWindow": 30,
+      "inWindow": 31,
       "missing": 3,
-      "windowStart": "2026-11-03",
-      "lastOkToday": "2026-12-18",
+      "windowStart": "2026-11-04",
+      "lastOkToday": "2026-12-19",
       "error": null
     }
   },
   "price": {
-    "calls": 18,
+    "calls": 21,
     "empty": 0,
     "errors": 0
   },
   "warnings": [],
   "newIds": [
-    "apt:2026000646:2026000646",
-    "apt:2026000645:2026000645",
-    "apt:2026000640:2026000640"
+    "apt:2026000648:2026000648",
+    "apt:2026000642:2026000642",
+    "remndr:2026910323:2026910323",
+    "lh:0000061235"
   ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
@@ -128,17 +129,17 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-11-03",
+  "windowStart": "2026-11-04",
   "counts": {
-    "stored": 289,
-    "dup": 21,
-    "visible": 268,
-    "active": 8,
-    "pass": 226,
+    "stored": 293,
+    "dup": 22,
+    "visible": 271,
+    "active": 9,
+    "pass": 229,
     "border": 2,
     "unknown": 12,
     "over": 28,
-    "activePass": 8
+    "activePass": 9
   },
   "market": {
     "status": "ok",
@@ -643,6 +644,30 @@
           "41430"
         ]
       },
+      "경기|양주시": {
+        "n": 1487,
+        "bands": {
+          "s": {
+            "n": 461,
+            "m2": 339
+          },
+          "m": {
+            "n": 945,
+            "m2": 447
+          },
+          "l": {
+            "n": 81,
+            "m2": 348
+          },
+          "all": {
+            "n": 1487,
+            "m2": 412
+          }
+        },
+        "codes": [
+          "41630"
+        ]
+      },
       "경기|김포시": {
         "n": 2232,
         "bands": {
@@ -932,30 +957,6 @@
           "11230"
         ]
       },
-      "경기|양주시": {
-        "n": 1487,
-        "bands": {
-          "s": {
-            "n": 461,
-            "m2": 339
-          },
-          "m": {
-            "n": 945,
-            "m2": 447
-          },
-          "l": {
-            "n": 81,
-            "m2": 348
-          },
-          "all": {
-            "n": 1487,
-            "m2": 412
-          }
-        },
-        "codes": [
-          "41630"
-        ]
-      },
       "경기|하남시": {
         "n": 1496,
         "bands": {
@@ -1010,7 +1011,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-17T22:54:13.539Z",
+    "checkedAt": "2026-12-18T22:53:41.801Z",
     "warnings": []
   }
 }
