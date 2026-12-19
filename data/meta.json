@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-18T22:53:19.730Z",
-  "today": "2026-12-19",
-  "prevRunAt": "2026-12-17T22:53:47.145Z",
+  "runAt": "2026-12-19T22:19:07.998Z",
+  "today": "2026-12-20",
+  "prevRunAt": "2026-12-18T22:53:19.730Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-18T22:53:19.730Z",
-  "lastSuccessToday": "2026-12-19",
+  "lastSuccessAt": "2026-12-19T22:19:07.998Z",
+  "lastSuccessToday": "2026-12-20",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 74,
       "missing": 0,
-      "windowStart": "2026-11-04",
-      "lastOkToday": "2026-12-19",
+      "windowStart": "2026-11-05",
+      "lastOkToday": "2026-12-20",
       "lastGoodExpected": 2991,
       "error": null,
       "fill": {
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 78,
       "missing": 0,
-      "windowStart": "2026-11-04",
-      "lastOkToday": "2026-12-19",
+      "windowStart": "2026-11-05",
+      "lastOkToday": "2026-12-20",
       "lastGoodExpected": 1785,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-11-04",
-      "lastOkToday": "2026-12-19",
+      "windowStart": "2026-11-05",
+      "lastOkToday": "2026-12-20",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-11-04",
-      "lastOkToday": "2026-12-19",
+      "windowStart": "2026-11-05",
+      "lastOkToday": "2026-12-20",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -102,8 +102,8 @@
       "excluded": 10,
       "inWindow": 31,
       "missing": 3,
-      "windowStart": "2026-11-04",
-      "lastOkToday": "2026-12-19",
+      "windowStart": "2026-11-05",
+      "lastOkToday": "2026-12-20",
       "error": null
     }
   },
@@ -113,12 +113,7 @@
     "errors": 0
   },
   "warnings": [],
-  "newIds": [
-    "apt:2026000648:2026000648",
-    "apt:2026000642:2026000642",
-    "remndr:2026910323:2026910323",
-    "lh:0000061235"
-  ],
+  "newIds": [],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
     "apt:mdl": "getAPTLttotPblancMdl",
@@ -129,7 +124,7 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-11-04",
+  "windowStart": "2026-11-05",
   "counts": {
     "stored": 293,
     "dup": 22,
@@ -271,33 +266,6 @@
           "41220"
         ]
       },
-      "경기|화성시": {
-        "n": 7102,
-        "bands": {
-          "s": {
-            "n": 1806,
-            "m2": 819
-          },
-          "m": {
-            "n": 4300,
-            "m2": 718
-          },
-          "l": {
-            "n": 996,
-            "m2": 736
-          },
-          "all": {
-            "n": 7102,
-            "m2": 747
-          }
-        },
-        "codes": [
-          "41591",
-          "41593",
-          "41595",
-          "41597"
-        ]
-      },
       "서울|종로구": {
         "n": 175,
         "bands": {
@@ -320,30 +288,6 @@
         },
         "codes": [
           "11110"
-        ]
-      },
-      "경기|파주시": {
-        "n": 2272,
-        "bands": {
-          "s": {
-            "n": 699,
-            "m2": 409
-          },
-          "m": {
-            "n": 1272,
-            "m2": 489
-          },
-          "l": {
-            "n": 301,
-            "m2": 360
-          },
-          "all": {
-            "n": 2272,
-            "m2": 457
-          }
-        },
-        "codes": [
-          "41480"
         ]
       },
       "경기|시흥시": {
@@ -620,6 +564,33 @@
           "41135"
         ]
       },
+      "경기|화성시": {
+        "n": 7102,
+        "bands": {
+          "s": {
+            "n": 1806,
+            "m2": 819
+          },
+          "m": {
+            "n": 4300,
+            "m2": 718
+          },
+          "l": {
+            "n": 996,
+            "m2": 736
+          },
+          "all": {
+            "n": 7102,
+            "m2": 747
+          }
+        },
+        "codes": [
+          "41591",
+          "41593",
+          "41595",
+          "41597"
+        ]
+      },
       "경기|의왕시": {
         "n": 918,
         "bands": {
@@ -762,6 +733,30 @@
         },
         "codes": [
           "41210"
+        ]
+      },
+      "경기|파주시": {
+        "n": 2272,
+        "bands": {
+          "s": {
+            "n": 699,
+            "m2": 409
+          },
+          "m": {
+            "n": 1272,
+            "m2": 489
+          },
+          "l": {
+            "n": 301,
+            "m2": 360
+          },
+          "all": {
+            "n": 2272,
+            "m2": 457
+          }
+        },
+        "codes": [
+          "41480"
         ]
       },
       "경기|이천시": {
@@ -1011,7 +1006,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-18T22:53:41.801Z",
+    "checkedAt": "2026-12-19T22:19:33.271Z",
     "warnings": []
   }
 }
