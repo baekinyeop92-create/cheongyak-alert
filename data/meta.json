@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-20T02:56:19.144Z",
-  "today": "2026-12-20",
-  "prevRunAt": "2026-12-19T22:19:07.998Z",
+  "runAt": "2026-12-20T22:34:31.211Z",
+  "today": "2026-12-21",
+  "prevRunAt": "2026-12-20T02:56:19.144Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-20T02:56:19.144Z",
-  "lastSuccessToday": "2026-12-20",
+  "lastSuccessAt": "2026-12-20T22:34:31.211Z",
+  "lastSuccessToday": "2026-12-21",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 74,
       "missing": 0,
-      "windowStart": "2026-11-05",
-      "lastOkToday": "2026-12-20",
+      "windowStart": "2026-11-06",
+      "lastOkToday": "2026-12-21",
       "lastGoodExpected": 2991,
       "error": null,
       "fill": {
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 78,
       "missing": 0,
-      "windowStart": "2026-11-05",
-      "lastOkToday": "2026-12-20",
+      "windowStart": "2026-11-06",
+      "lastOkToday": "2026-12-21",
       "lastGoodExpected": 1785,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 77,
       "missing": 0,
-      "windowStart": "2026-11-05",
-      "lastOkToday": "2026-12-20",
+      "windowStart": "2026-11-06",
+      "lastOkToday": "2026-12-21",
       "lastGoodExpected": 723,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 30,
       "missing": 0,
-      "windowStart": "2026-11-05",
-      "lastOkToday": "2026-12-20",
+      "windowStart": "2026-11-06",
+      "lastOkToday": "2026-12-21",
       "lastGoodExpected": 640,
       "error": null,
       "fill": {
@@ -93,18 +93,18 @@
     },
     "lh": {
       "label": "LH 공고",
-      "status": "ok",
+      "status": "error",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 51,
-      "fetched": 51,
-      "pages": 4,
-      "inRegion": 51,
-      "excluded": 10,
-      "inWindow": 31,
-      "missing": 3,
-      "windowStart": "2026-11-05",
+      "expected": 0,
+      "fetched": 0,
+      "pages": 0,
+      "inRegion": 0,
+      "excluded": 0,
+      "inWindow": 0,
+      "missing": 0,
+      "windowStart": "2026-11-06",
       "lastOkToday": "2026-12-20",
-      "error": null
+      "error": "네트워크 실패: UND_ERR_CONNECT_TIMEOUT"
     }
   },
   "price": {
@@ -124,7 +124,7 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-11-05",
+  "windowStart": "2026-11-06",
   "counts": {
     "stored": 293,
     "dup": 22,
@@ -138,8 +138,8 @@
   },
   "crosscheck": {
     "status": "ok",
-    "asOf": "2026-12-20",
-    "lastOkToday": "2026-12-20",
+    "asOf": "2026-12-21",
+    "lastOkToday": "2026-12-21",
     "months": [
       "202611",
       "202612",
@@ -147,9 +147,34 @@
       "202702"
     ],
     "checked": 85,
-    "matched": 83,
+    "matched": 81,
     "excluded": 2,
-    "pending": [],
+    "pending": [
+      {
+        "pblancNo": "2026940275",
+        "houseManageNo": "2026940275",
+        "name": "고촌센트럴자이(15차)",
+        "region": "경기",
+        "secd": "11",
+        "start": "2026-12-23",
+        "end": "2026-12-23",
+        "kind": "임의공급",
+        "source": "opt",
+        "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940275&pblancNo=2026940275"
+      },
+      {
+        "pblancNo": "2026000613",
+        "houseManageNo": "2026000613",
+        "name": "장안 솔렌시아 아파트",
+        "region": "서울",
+        "secd": "01",
+        "start": "2026-12-31",
+        "end": "2027-01-06",
+        "kind": "아파트",
+        "source": "apt",
+        "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000613&pblancNo=2026000613"
+      }
+    ],
     "missing": [],
     "unverified": 0
   },
@@ -656,30 +681,6 @@
           "41630"
         ]
       },
-      "경기|김포시": {
-        "n": 2232,
-        "bands": {
-          "s": {
-            "n": 524,
-            "m2": 584
-          },
-          "m": {
-            "n": 1319,
-            "m2": 559
-          },
-          "l": {
-            "n": 389,
-            "m2": 456
-          },
-          "all": {
-            "n": 2232,
-            "m2": 545
-          }
-        },
-        "codes": [
-          "41570"
-        ]
-      },
       "서울|노원구": {
         "n": 3285,
         "bands": {
@@ -822,6 +823,30 @@
         },
         "codes": [
           "41410"
+        ]
+      },
+      "경기|김포시": {
+        "n": 2232,
+        "bands": {
+          "s": {
+            "n": 524,
+            "m2": 584
+          },
+          "m": {
+            "n": 1319,
+            "m2": 559
+          },
+          "l": {
+            "n": 389,
+            "m2": 456
+          },
+          "all": {
+            "n": 2232,
+            "m2": 545
+          }
+        },
+        "codes": [
+          "41570"
         ]
       },
       "서울|관악구": {
@@ -1023,7 +1048,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-20T02:56:40.687Z",
+    "checkedAt": "2026-12-20T22:36:12.013Z",
     "warnings": []
   }
 }
