@@ -24,7 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 150   # 갱신 시간대(자정~01:30)에 떨어진 실행은 최대 100분 기다린다
     outputs:
       run: ${{ steps.gate.outputs.run }}
       status: ${{ steps.validate.outputs.status }}
@@ -59,6 +59,12 @@ jobs:
       - name: 수집 (청약홈 4종 + LH)
         if: steps.gate.outputs.run == 'true'
         run: node scripts/fetch.mjs
+
+      # 누락 점검 — 청약홈 캘린더(홈페이지 일정 원본)와 공고번호로 대조. 실패해도 갱신은 계속된다(항상 exit 0)
+      - name: 누락 점검 (청약홈 캘린더 대조)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: node scripts/crosscheck.mjs
 
       # 참고 데이터 — 실패해도 갱신은 계속된다(스크립트도 항상 exit 0)
       - name: 주변 실거래 시세 (참고)

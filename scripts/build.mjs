@@ -56,6 +56,7 @@ async function main() {
       sources: meta.sources ?? {}, price: meta.price ?? {}, counts: meta.counts ?? {},
       warnings: meta.validation?.warnings ?? [], newIds: meta.newIds ?? [],
       market: meta.market ?? null,
+      crosscheck: meta.crosscheck ?? null,
     },
     runs: runs.slice(-12),
     notices: notices

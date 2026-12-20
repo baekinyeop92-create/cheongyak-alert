@@ -278,6 +278,8 @@
   details.more > summary::after { content: '펼치기'; margin-left: auto; font-size: 13px; color: var(--accent); font-weight: 600; }
   details.more[open] > summary::after { content: '접기'; }
   details.more > summary small { color: var(--muted); font-weight: 500; font-size: 13px; }
+  details.more.pending { border-color: var(--accent); }
+  details.more.pending > summary::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); align-self: center; flex: none; }
   .rows { border-top: 1px solid var(--line); }
   .r { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; }
   .r:last-child { border-bottom: 0; }

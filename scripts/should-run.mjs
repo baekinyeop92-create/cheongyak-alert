@@ -22,4 +22,11 @@ if (process.env.EVENT_NAME === 'schedule' && (process.env.EVENT_SCHEDULE || '').
   }
 }
 console.log(`${run ? '▶' : '⏭'} ${reason}`);
-await L.setOutput({ run });
+
+// 청약홈 API 갱신 시간대(자정~01시)에 떨어진 예약 실행은 건너뛰지 않고 01:30 까지 기다렸다 수집한다(lib.refreshWaitMs).
+const wait = run ? L.refreshWaitMs(process.env.NOW ? new Date(process.env.NOW) : new Date()) : 0;
+if (wait > 0) {
+  console.log(`⏸ 청약홈 API 갱신 시간대(23:50~01:30 KST) — ${Math.ceil(wait / 60000)}분 기다렸다 수집합니다`);
+  if (process.env.NO_WAIT !== '1') await L.sleep(wait);   // NO_WAIT: 테스트용
+}
+await L.setOutput({ run, waited_min: Math.ceil(wait / 60000) });

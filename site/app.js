@@ -337,6 +337,26 @@ function row(x, kind) {
   </div>`;
 }
 
+// 청약홈 홈페이지(캘린더)엔 올라왔지만 API(가격·주택형)는 아직인 공고 — 판정 없이 '먼저 보여주기'만 한다(보통 다음 날 정식 반영)
+function pendingSection() {
+  const cc = DATA.meta.crosscheck;
+  const items = (cc?.pending ?? []).filter((p) => p.end >= today && (!state.region || p.region === state.region))
+    .sort((a, b) => a.start.localeCompare(b.start));
+  if (!items.length) return '';
+  const rows = items.map((p) => {
+    const url = safeUrl(p.url);
+    return `<div class="r">
+    <div class="t">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</div>
+    <div class="p">분양가 반영 대기</div>
+    <div class="m">${esc([p.region, p.kind].filter(Boolean).join(' · '))}</div>
+    <div class="s">접수 ${esc(span(p.start, p.end))}</div>
+  </div>`;
+  }).join('');
+  return `<details class="more pending" open><summary>막 올라온 공고 <small>${items.length}건</small></summary>
+    <div class="note">청약홈에 방금 게시돼 분양가·주택형이 아직 공개 데이터(API)에 없는 공고입니다. 보통 다음 날 새벽 정식 반영되며, 그때 상한(${eok(state.cap)}) 판정과 함께 위 목록으로 옮겨집니다. 그 전에는 공고 링크에서 직접 확인하세요.</div>
+    <div class="rows">${rows}</div></details>`;
+}
+
 function section(title, note, items, kind, open = false) {
   if (!items.length) return '';
   return `<details class="more"${open ? ' open' : ''}><summary>${esc(title)} <small>${items.length}건</small></summary>
@@ -431,6 +451,13 @@ function audit() {
         if (mk.status === 'stale') return ` · 주변 실거래 ${cnt}개 시군구 <span class="s-warn">(이번 조회 실패 — 지난 값)</span>`;
         return ` · <span class="s-idle">주변 실거래 미연결</span>`;
       })()}</p>
+      ${(() => {
+        const cc = m.crosscheck;
+        if (!cc) return '';
+        if (cc.status === 'error') return `<p class="fine"><b>누락 점검</b> 청약홈 캘린더 대조 <span class="s-warn">실패</span> — ${esc(cc.error ?? '')}${cc.lastOkToday ? ` (마지막 성공 ${esc(cc.lastOkToday)})` : ''}</p>`;
+        const miss = cc.missing?.length ?? 0;
+        return `<p class="fine"><b>누락 점검</b> 청약홈 캘린더(${esc(String(cc.months?.[0] ?? '').replace(/(\d{4})(\d{2})/, '$1.$2'))}~${esc(String(cc.months?.at(-1) ?? '').replace(/(\d{4})(\d{2})/, '$1.$2'))}) 서울·경기 <b>${cc.checked}</b>건 = 수집 <b>${cc.matched}</b> + 제외(민간임대 등) <b>${cc.excluded}</b> + 막 올라옴 <b>${cc.pending?.length ?? 0}</b>${miss ? ` + <span class="s-bad">누락 ${miss}</span>` : ''}${cc.unverified ? ` + 판단 보류 ${cc.unverified}` : ''} ${miss ? '<span class="bad-mark">✗ 누락 있음</span>' : '<span class="ok-mark">✓ 빠진 공고 없음</span>'}</p>`;
+      })()}
       ${runs ? `<div class="runs">${runs}</div>` : ''}
     </div>
     <div class="panel fine">
@@ -441,7 +468,7 @@ function audit() {
       <p><b>청약 자격(참고)</b> 카드의 ‘신청 가능성’은 거주지 프로필(이 기기에만 저장, 서버 전송 없음)과 공고의 순위별 지역 접수일·규제 플래그로 추정한 값입니다. ‘청약 자격·선정 기준’ 펼침의 요건·비율은 일반 제도 기준(${AS_OF})이며, 무순위 거주요건·특별공급 소득 기준처럼 공고마다 다른 항목은 표시하지 않습니다 — <b>확정 요건은 항상 모집공고문</b>입니다.</p>
       <p><b>단지 전체 세대수(참고)</b> 무순위·임의공급 카드의 ‘단지 전체’는 청약홈에 남아 있는 <b>같은 이름·같은 지역의 본청약 공고(2019년 이후)</b>의 공급규모를 연결한 값입니다. 이름이 다르거나 본청약이 청약홈 밖(2019년 이전 등)이면 표시하지 않으며, ‘본청약 공고’ 버튼으로 원공고를 직접 확인할 수 있습니다. 임대분 등이 빠진 분양 기준 규모라 실제 단지 총세대수와 다를 수 있습니다.</p>
       <p><b>수집 범위</b> 청약홈 APT·무순위/잔여세대·임의공급·오피스텔/도시형생활주택(민간임대·생활숙박시설 제외) + LH 분양주택·신혼희망타운 공고(행복주택 등 임대 제외 · LH 공고는 분양가 정보가 없어 ‘가격 미확인’ 칸에 표시). 받은 건수가 API 총건수와 다르면 그 주는 실패로 기록하고 다음 실행이 빠진 기간을 다시 훑습니다. 한 번 올라온 공고는 API에서 사라져도 지우지 않습니다.</p>
-      <p><b>한계</b> SH·GH가 자체 청약시스템에만 올리는 공고는 공개 API가 없어 자동 수집 대상이 아닙니다. 청약홈 API는 공고 다음 날 새벽에 반영되고 이 사이트는 매일 오전에 갱신하므로, 공고 당일·다음 날 마감되는 무순위·임의공급은 놓칠 수 있습니다(아래 청약홈 캘린더에서 함께 확인하세요). 공공지원 민간임대·민간임대는 분양이 아니라 제외합니다. 최종 기준은 항상 입주자모집공고 원문입니다.</p>
+      <p><b>한계</b> SH·GH가 자체 청약시스템에만 올리는 공고는 공개 API가 없어 자동 수집 대상이 아닙니다. 청약홈 API는 공고 다음 날 새벽에 반영됩니다. 그 사이를 메우려고 매 실행마다 청약홈 캘린더와 공고번호를 대조해, API에 아직 없는 공고는 ‘막 올라온 공고’로 먼저 보여주고 요약 알림에도 넣습니다. 다만 하루 두 번 갱신이라 몇 시간 안에 접수가 끝나는 공고는 여전히 놓칠 수 있습니다. 공공지원 민간임대·민간임대는 분양이 아니라 제외합니다. 최종 기준은 항상 입주자모집공고 원문입니다.</p>
       <div class="links">
         <a href="https://www.applyhome.co.kr/ai/aib/selectSubscrptCalenderView.do" target="_blank" rel="noopener">청약홈 캘린더</a>
         <a href="https://apply.lh.or.kr/" target="_blank" rel="noopener">LH청약플러스</a>
@@ -511,6 +538,7 @@ function render() {
   const rest = (b) => scoped.filter((x) => x.ev.bucket === b).filter(stMatch).sort(SORTS.urgent);
   const unknown = rest('unknown');
   $('#extra').innerHTML = [
+    pendingSection(),
     section('경계 — 상한 초과 10% 이내', `가장 싼 주택형의 <b>최고가</b>가 ${eok(state.cap)}보다 조금 높습니다. 저층·비선호 동은 ${eok(state.cap)} 이하일 수 있으니 공고문의 층·동별 분양가를 확인하세요.`, rest('border'), 'border'),
     // LH 단독 공고(공공분양 등)는 분양가 API 가 없어 여기로 온다 — 진행 중인 게 있으면 펼쳐서 보여준다
     section('가격 미확인', '분양가를 API에서 받지 못한 공고입니다(LH 단독 공고·주택형 미등록 등). 빠뜨리지 않도록 따로 모았습니다 — 공고문에서 직접 확인하세요.', unknown, 'unknown', unknown.some((x) => x.st.key !== 'closed')),

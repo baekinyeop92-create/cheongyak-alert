@@ -208,6 +208,8 @@ export function makeFixtures(today) {
  *   state.lhFail        — LH 가 HTTP 500(접속 장애)
  *   state.rtmsFail      — 실거래(RTMS) 가 HTTP 500
  *   state.rtmsAuthError — 실거래가 미등록 키 XML 을 준다
+ *   state.calendar      — 청약홈 캘린더 schdulList 행 배열 (없으면 빈 목록)
+ *   state.calendarFail  — 캘린더가 JSON 대신 점검 HTML 을 준다
  */
 export function startMockServer(state) {
   const calls = [];
@@ -219,6 +221,18 @@ export function startMockServer(state) {
       res.end(typeof body === 'string' ? body : JSON.stringify(body));
     };
     const fx = state.fx;
+    // 청약홈 캘린더(홈페이지 내부 JSON) — state.calendar 행 배열, state.calendarFail 이면 점검 페이지 HTML
+    if (u.pathname === '/ai/aib/selectSubscrptCalender.do') {
+      if (state.calendarFail) return send(200, '<html>시스템 점검 중</html>', 'text/html');
+      let body = '';
+      req.on('data', (c) => { body += c; });
+      req.on('end', () => {
+        const ym = JSON.parse(body || '{}').reqData?.inqirePd ?? '';
+        (state.calendarQueries ??= []).push(ym);
+        send(200, { schdulList: (state.calendar ?? []).filter((r) => String(r.IN_DATE).startsWith(ym)), msgRtn: '요청처리가 성공적으로 수행되었습니다.' });
+      });
+      return;
+    }
     if (!u.searchParams.get('serviceKey')) return send(401, { code: -4, msg: '등록되지 않은 인증키 입니다.' });
 
     if (u.pathname.startsWith('/B552555/lhLeaseNoticeInfo1/')) {

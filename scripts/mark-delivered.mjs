@@ -10,5 +10,8 @@ if (!/^\d{4}-\d{2}-\d{2}T/.test(runAt)) {
   console.error(`runAt 형식 오류: "${runAt}"`);
   process.exit(1);
 }
-await L.writeJson(path.join(L.DATA_DIR, 'delivery.json'), { lastDeliveredRunAt: runAt, deliveredAt: new Date().toISOString() });
+const meta = await L.readJson(path.join(L.DATA_DIR, 'meta.json'), {});
+// 이번 요약이 알린 '막 올라온 공고' — 다음 요약에서 반복하지 않는다(대기 목록에서 빠지면 함께 잊는다)
+const pendingAnnounced = (meta.crosscheck?.pending ?? []).map((p) => p.pblancNo);
+await L.writeJson(path.join(L.DATA_DIR, 'delivery.json'), { lastDeliveredRunAt: runAt, deliveredAt: new Date().toISOString(), pendingAnnounced });
 console.log(`✓ 전달 완료 표시: ${runAt}`);

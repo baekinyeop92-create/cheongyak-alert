@@ -2,7 +2,8 @@
 
 서울·경기 청약 공고 중 주택형 최고 분양가 13억 이하를 매일 모으는 정적 사이트. 의존성 0, Node 22.
 
-- 실행: 매일 04:23 KST + 11:53 재시도(정각은 GitHub 이 몇 시간씩 미뤄 피함)(weekly.yml 두 cron = should-run.mjs RETRY_CRON). 수동 실행은 **00~01시 금지** — 청약홈 API 가 하루치를 갱신하며 아파트·무순위·오피스텔을 0건으로 응답한다(fetch 는 직전 정상 건수가 있는데 0 이 오면 그 소스만 건너뛴다).
+- 실행: 매일 04:23 KST + 11:53 재시도(정각은 GitHub 이 몇 시간씩 미뤄 피함)(weekly.yml 두 cron = should-run.mjs RETRY_CRON). 수동 실행은 **00~01시 금지** — 청약홈 API 가 하루치를 갱신하며 아파트·무순위·오피스텔을 0건으로 응답한다(fetch 는 직전 정상 건수가 있는데 0 이 오거나 10%·20건 넘게 줄면 그 소스만 건너뛴다 — 0 아닌 급감이 하루 넘게 이어지면 새 기준으로 받아들임). 예약 실행이 밀려 23:50~01:30 KST 에 떨어지면 should-run 이 01:30 까지 기다렸다 수집한다.
+- 누락 점검: fetch 다음 `crosscheck.mjs` 가 청약홈 캘린더(`/ai/aib/selectSubscrptCalender.do`, JSON POST `{reqData:{inqirePd:YYYYMM}}`, 키 불필요)와 공고번호로 대조 → meta.crosscheck. API 에 있는데 저장 안 된 공고 = 누락(validate 경고), API 에 아직 없는 공고 = '막 올라온 공고'(사이트·요약에 먼저 표시, 한 번만 알림 — delivery.pendingAnnounced). 대조 실패는 갱신을 막지 않고 이틀 넘게 이어질 때만 경고.
 
 ## 불변 조건 (바꾸면 validate.mjs 나 테스트가 깨져야 정상)
 

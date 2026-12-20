@@ -91,6 +91,15 @@ async function main() {
       warns.push(`${s.label}: API 총건수 ${p.expected} → ${s.expected} 급감 — 응답 이상 여부 확인`);
     }
   }
+  // 누락 점검(청약홈 캘린더 대조) — API 가 돌려준 공고가 저장에서 빠졌다면 수집 로직 결함이다
+  const cc = meta.crosscheck;
+  if (cc?.missing?.length) {
+    warns.push(`누락 점검: 청약홈 캘린더에 있는 공고 ${cc.missing.length}건이 수집되지 않음 — ${cc.missing.slice(0, 5).map((m) => `${m.name}(${m.pblancNo}, ${m.why})`).join(', ')}${cc.missing.length > 5 ? ' 외' : ''}`);
+  }
+  // 대조 자체가 사흘째 안 되면 경고(하루 이틀은 청약홈 홈페이지 점검일 수 있음)
+  if (cc?.status === 'error' && (!cc.lastOkToday || cc.lastOkToday < L.addDays(meta.today, -2)) && prevMeta.crosscheck?.status === 'error') {
+    warns.push(`누락 점검(청약홈 캘린더 대조)이 ${cc.lastOkToday ? `${cc.lastOkToday} 이후` : '계속'} 실패: ${cc.error} — 수집은 정상이지만 빠진 공고를 자동으로 못 찾는 상태`);
+  }
   if (meta.price?.errors) warns.push(`주택형(분양가) 조회 실패 ${meta.price.errors}건 — 해당 공고는 '가격 미확인' 칸에 표시됨`);
   for (const w of meta.warnings ?? []) if (!warns.includes(w)) warns.push(w);
   const prevActive = prevMeta.counts?.active ?? 0;

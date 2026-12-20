@@ -371,13 +371,23 @@ async function runApplySource(src, ctx) {
   }
   Object.assign(st, { operation: res.op, expected: res.expected, fetched: res.rows.length, pages: res.pages });
 
-  // 누적 목록(2019~)이라 정상이라면 총건수가 0 이 될 수 없다 — 0/0 을 '정상'으로 받으면
-  // 기간 내 공고가 전부 'API에서 사라짐'으로 표시된다. 일시 장애로 보고 이 소스만 건너뛴다(기존 공고 그대로).
-  if (res.expected === 0 && lastGood > 0) {
-    st.status = 'error';
-    st.error = `API 총건수 0 (마지막 정상 ${lastGood}) — 일시 장애로 보고 이번 수집은 건너뜀`;
-    console.error(`  ✗ ${src.label}: ${st.error}`);
-    return;
+  // 누적 목록(2019~)이라 정상이라면 총건수가 0 이 되거나 크게 줄 수 없다 — 그대로 받으면 기간 내 공고가 전부
+  // 'API에서 사라짐'으로 표시된다(청약홈 API 는 자정~01시에 하루치를 갈아 끼우며 0건·일부만 응답한다).
+  // 일시 장애로 보고 이 소스만 건너뛴다(기존 공고 그대로). 0건이 아닌 급감이 하루 넘게 이어지면
+  // (청약홈이 옛 공고를 정리한 경우 등) 새 기준으로 받아들인다 — 계속 막으면 그 소스의 신규 공고를 영영 못 받는다.
+  const drop = lastGood - res.expected;
+  const bigDrop = lastGood > 0 && (res.expected === 0 || drop >= Math.max(20, lastGood * 0.1));
+  if (bigDrop) {
+    const since = prev?.dropSince ?? ctx.meta.runAt;
+    const persisted = res.expected > 0 && Date.parse(ctx.meta.runAt) - Date.parse(since) >= 24 * 3600 * 1000;
+    if (!persisted) {
+      st.status = 'error';
+      st.dropSince = since;
+      st.error = `API 총건수 ${res.expected} (마지막 정상 ${lastGood}) — 갱신 중·일시 장애로 보고 이번 수집은 건너뜀`;
+      console.error(`  ✗ ${src.label}: ${st.error}`);
+      return;
+    }
+    console.warn(`  ! ${src.label}: 총건수 ${lastGood} → ${res.expected} 급감이 ${since} 부터 이어져 새 기준으로 받아들임`);
   }
 
   // 필드명이 바뀌면 에러 없이 0건이 된다. 채움률로 잡는다.
@@ -409,6 +419,7 @@ async function runApplySource(src, ctx) {
       continue;
     }
     st.inRegion += 1;
+    const seenKey = L.str(row.PBLANC_NO);
     // 본청약(원공고) 색인 — 기간 필터 '앞'에서 모은다(무순위의 원공고는 수년 전일 수 있음)
     if ((src.key === 'apt' || src.key === 'urbty') && n.units > 0) {
       ctx.origins.push({ key: complexKey(n.name), region: n.region, units: n.units, noticeDate: n.noticeDate, url: n.url });
@@ -416,9 +427,14 @@ async function runApplySource(src, ctx) {
     // 세부유형이 있을 때만 제외한다. 없으면 묶음 이름("도시형/오피스텔/생활숙박시설/민간임대")에 걸려 전부 빠지므로 남긴다.
     if (src.key === 'urbty' && EXCLUDED_KIND.test(n.detailKind ?? '')) {
       st.excluded += 1;
+      if (seenKey) ctx.seen[seenKey] = `excluded:${n.detailKind}`;
       continue;
     }
-    if (!inWindow(n, windowStart) && !ctx.store[n.id]) continue;
+    if (!inWindow(n, windowStart) && !ctx.store[n.id]) {
+      if (seenKey) ctx.seen[seenKey] ??= 'old';
+      continue;
+    }
+    if (seenKey) ctx.seen[seenKey] = 'kept';
     returned.add(n.id);
     targets.push(n);
   }
@@ -639,7 +655,8 @@ async function main() {
     lastSuccessAt: prevMeta.lastSuccessAt ?? null, lastSuccessToday: prevMeta.lastSuccessToday ?? null,
     sources: {}, price: { calls: 0, empty: 0, errors: 0 }, warnings: [], newIds: [],
   };
-  const ctx = { store, meta, prevMeta, opCache: { ...(prevMeta.opCache ?? {}) }, priceFill: {}, origins: [] };
+  // seen: 이번 실행에서 API 가 돌려준 서울·경기 공고번호 → kept|old|excluded:… (crosscheck.mjs 가 캘린더와 대조할 때 쓴다)
+  const ctx = { store, meta, prevMeta, opCache: { ...(prevMeta.opCache ?? {}) }, priceFill: {}, origins: [], seen: {} };
 
   for (const src of SOURCES) await runApplySource(src, ctx);
   await runLh(ctx);
@@ -655,6 +672,7 @@ async function main() {
   await rm(L.NEXT_DIR, { recursive: true, force: true });
   await L.writeStore(L.NEXT_DIR, store);
   await L.writeJson(path.join(L.NEXT_DIR, 'meta.json'), meta);
+  await L.writeJson(path.join(L.NEXT_DIR, 'seen.json'), { today: TODAY, sources: Object.fromEntries(Object.entries(meta.sources).map(([k, v]) => [k, v.status])), seen: ctx.seen });
   const c = meta.counts;
   console.log(`\n저장(next): 보관 ${c.stored} · 표시 ${c.visible} = 상한 이하 ${c.pass} + 경계 ${c.border} + 미확인 ${c.unknown} + 초과 ${c.over} · 신규 ${meta.newIds.length}`);
 }

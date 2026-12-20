@@ -27,6 +27,8 @@ function reset() {
   state.lhFail = false;
   state.rtmsFail = false;
   state.rtmsAuthError = false;
+  state.calendar = undefined;
+  state.calendarFail = false;
 }
 const pass1 = async (dir) => {
   await run('fetch.mjs', dir, { RUN_AT: '2026-09-27T21:00:00.000Z' });
@@ -52,6 +54,8 @@ function run(script, dir, env = {}, args = []) {
         APPLYHOME_API_BASE: `http://127.0.0.1:${mock.port}/api`,
         LH_API_BASE: `http://127.0.0.1:${mock.port}/B552555`,
         RTMS_API_BASE: `http://127.0.0.1:${mock.port}/1613000`,
+        CALENDAR_URL: `http://127.0.0.1:${mock.port}/ai/aib/selectSubscrptCalender.do`,
+        NO_WAIT: '1',
         DATA_DIR: path.join(dir, 'data'),
         OUT_DIR: path.join(dir, '_site'),
         DIGEST_DIR: path.join(dir, '_out'),
@@ -553,5 +557,124 @@ test('요약은 마지막 전달 이후 신규만 — 배포·알림 실패한 �
   await run('mark-delivered.mjs', dir, {}, [meta.runAt]);
   n = await run('notify.mjs', dir);
   assert.equal(Number(n.output.digest_count), 0);
+  await rm(dir, { recursive: true, force: true });
+});
+
+// ---------- 누락 점검(청약홈 캘린더 대조) ----------
+const ymd = (iso) => iso.replaceAll('-', '');
+const addD = (iso, n) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const calRow = (p, name, region, secd, day) => ({ PBLANC_NO: p, HOUSE_MANAGE_NO: p, HOUSE_NM: name, SUBSCRPT_AREA_CODE_NM: region, HOUSE_SECD: secd, IN_DATE: ymd(addD(TODAY, day)) });
+const cycle = async (dir, env = {}) => {
+  const f = await run('fetch.mjs', dir, env);
+  const c = await run('crosscheck.mjs', dir, env);
+  const v = await run('validate.mjs', dir, env);
+  return { f, c, v };
+};
+
+test('누락 점검: 캘린더와 대조해 수집·제외·막 올라옴·누락을 가르고, 막 올라온 공고는 한 번만 알린다', async () => {
+  reset();
+  const dir = await sandbox();
+  // API 엔 있는데 수집 기간 밖으로 판단된 공고(날짜 이상) — 캘린더엔 접수 중으로 나온다 → '누락'
+  state.fx.apt.push({ ...state.fx.apt[1], HOUSE_MANAGE_NO: '2026000950', PBLANC_NO: '2026000950', HOUSE_NM: '[예시] 날짜 꼬인 단지', RCRIT_PBLANC_DE: addD(TODAY, -100), RCEPT_BGNDE: addD(TODAY, -90), RCEPT_ENDDE: addD(TODAY, -90) });
+  state.calendar = [
+    calRow('2026000901', '[예시] 강서 리버뷰 1단지', '서울', '01', 3),
+    calRow('2026000901', '[예시] 강서 리버뷰 1단지', '서울', '01', 6),
+    calRow('2026850001', '[예시] 공공지원 민간임대', '경기', '03', 2),
+    calRow('2026000999', '[예시] 막 올라온 단지', '서울', '01', 5),
+    calRow('2026000999', '[예시] 막 올라온 단지', '서울', '01', 7),
+    calRow('2026000905', '[예시] 부산 오션', '부산', '01', 5),
+    calRow('2026000950', '[예시] 날짜 꼬인 단지', '서울', '01', 1),
+  ];
+  const { c, v } = await cycle(dir, { RUN_AT: '2026-09-27T21:00:00.000Z' });
+  assert.equal(c.code, 0, c.stderr);
+  assert.deepEqual(state.calendarQueries.slice(-4), ['202608', '202609', '202610', '202611'], '지난달~다다음 달');
+  const meta = await load(dir, 'meta.json');
+  const cc = meta.crosscheck;
+  assert.equal(cc.status, 'ok');
+  assert.equal(cc.checked, 4, '서울·경기만(부산 제외)');
+  assert.equal(cc.matched, 1);
+  assert.equal(cc.excluded, 1);
+  assert.deepEqual(cc.pending.map((x) => [x.pblancNo, x.start, x.end, x.kind]), [['2026000999', addD(TODAY, 5), addD(TODAY, 7), '아파트']]);
+  assert.match(cc.pending[0].url, /selectAPTLttotPblancDetail\.do\?houseManageNo=2026000999&pblancNo=2026000999/);
+  assert.deepEqual(cc.missing.map((x) => x.pblancNo), ['2026000950']);
+  assert.equal(v.output.status, 'degraded', '누락은 경고 → 이슈·메일');
+  assert.ok(meta.validation.warnings.some((w) => /누락 점검: .*1건.*날짜 꼬인 단지/.test(w)));
+
+  // 사이트 데이터에 실린다
+  await run('build.mjs', dir);
+  const site = JSON.parse(await readFile(path.join(dir, '_site', 'data.json'), 'utf8'));
+  assert.equal(site.meta.crosscheck.pending[0].pblancNo, '2026000999');
+
+  // 요약: 막 올라온 공고를 그날 알리고, 전달 뒤엔 반복하지 않는다
+  let n = await run('notify.mjs', dir);
+  const digest = await readFile(path.join(dir, '_out', 'digest.md'), 'utf8');
+  assert.match(digest, /막 올라온 공고.*1건/);
+  assert.match(digest, /\[\\\[예시\\\] 막 올라온 단지\]\(https:\/\/www\.applyhome\.co\.kr/);
+  assert.match(await readFile(path.join(dir, '_out', 'digest-title.txt'), 'utf8'), /막 올라옴 1/);
+  await run('mark-delivered.mjs', dir, {}, [meta.runAt]);
+  assert.deepEqual((await load(dir, 'delivery.json')).pendingAnnounced, ['2026000999']);
+  n = await run('notify.mjs', dir);
+  assert.equal(Number(n.output.digest_count), 0, '같은 막 올라온 공고를 다시 알리지 않는다');
+  await rm(dir, { recursive: true, force: true });
+});
+
+test('누락 점검 실패는 갱신을 막지 않는다 — 지난 막 올라옴 목록 유지, 이어서 실패할 때만 경고', async () => {
+  reset();
+  const dir = await sandbox();
+  state.calendar = [calRow('2026000999', '[예시] 막 올라온 단지', '서울', '01', 5)];
+  await cycle(dir, { RUN_AT: '2026-09-27T21:00:00.000Z' });
+  state.calendarFail = true;
+  const r1 = await cycle(dir, { RUN_AT: '2026-09-28T03:00:00.000Z' });
+  assert.equal(r1.c.code, 0, '항상 exit 0');
+  assert.equal(r1.v.output.status, 'ok', `첫 실패는 조용히: ${r1.v.stderr}`);
+  let cc = (await load(dir, 'meta.json')).crosscheck;
+  assert.equal(cc.status, 'error');
+  assert.match(cc.error, /JSON 아님/);
+  assert.equal(cc.lastOkToday, TODAY);
+  assert.deepEqual(cc.pending.map((x) => x.pblancNo), ['2026000999'], '지난번 막 올라옴은 계속 보인다');
+
+  const later = { RUN_AT: '2026-10-01T21:00:00.000Z', TODAY: '2026-10-02' };
+  const r2 = await cycle(dir, later);
+  const meta = await load(dir, 'meta.json');
+  assert.ok(meta.validation.warnings.some((w) => /누락 점검\(청약홈 캘린더 대조\)이 2026-09-28 이후 실패/.test(w)), r2.v.stderr);
+  await rm(dir, { recursive: true, force: true });
+});
+
+test('총건수 급감(0건 아님)은 일시 장애로 건너뛰고, 하루 넘게 이어지면 새 기준으로 받아들인다', async () => {
+  reset();
+  const dir = await sandbox();
+  const base = state.fx.apt.length;
+  // 큰 목록을 흉내 — 서울·경기 밖 공고로 총건수를 늘린다
+  for (let i = 0; i < 40; i += 1) state.fx.apt.push({ ...state.fx.apt[4], HOUSE_MANAGE_NO: `20260007${String(i).padStart(2, '0')}`, PBLANC_NO: `20260007${String(i).padStart(2, '0')}` });
+  await pass1(dir);
+  state.fx.apt = state.fx.apt.slice(0, base + 10);   // 30건 급감
+  const f1 = await run('fetch.mjs', dir, { RUN_AT: '2026-09-28T03:00:00.000Z' });
+  assert.match(f1.stderr, /API 총건수 \d+ \(마지막 정상 \d+\) — 갱신 중·일시 장애/);
+  await run('validate.mjs', dir);
+  const s1 = (await load(dir, 'meta.json')).sources.apt;
+  assert.equal(s1.status, 'error');
+  assert.equal(s1.dropSince, '2026-09-28T03:00:00.000Z');
+  const apts = Object.values((await load(dir, 'store.json')).notices).filter((n) => n.source === 'apt');
+  assert.ok(apts.every((n) => !n.missingSince), '사라짐 표시 없음');
+  // 하루 넘게 같은 상태 → 받아들인다
+  const f2 = await run('fetch.mjs', dir, { RUN_AT: '2026-09-29T21:00:00.000Z' });
+  assert.match(f2.stderr, /새 기준으로 받아들임/);
+  await run('validate.mjs', dir);
+  assert.equal((await load(dir, 'meta.json')).sources.apt.status, 'ok');
+  await rm(dir, { recursive: true, force: true });
+});
+
+test('갱신 시간대(23:50~01:30 KST)에 떨어진 실행은 01:30 까지 기다린다', async () => {
+  const L = await import('../scripts/lib.mjs');
+  const at = (kst) => new Date(`${kst}+09:00`);
+  assert.equal(L.refreshWaitMs(at('2026-12-03T00:40:00')), 50 * 60000);
+  assert.equal(L.refreshWaitMs(at('2026-12-02T23:55:00')), 95 * 60000);
+  assert.equal(L.refreshWaitMs(at('2026-12-03T01:30:00')), 0);
+  assert.equal(L.refreshWaitMs(at('2026-12-03T04:23:00')), 0);
+  assert.equal(L.refreshWaitMs(at('2026-12-02T23:49:00')), 0);
+  const dir = await sandbox();
+  const r = await run('should-run.mjs', dir, { EVENT_NAME: 'schedule', EVENT_SCHEDULE: '23 19 * * *', NOW: '2026-12-02T15:40:00Z' });
+  assert.match(r.stdout, /갱신 시간대.*50분 기다렸다/);
+  assert.equal(r.output.waited_min, '50');
   await rm(dir, { recursive: true, force: true });
 });

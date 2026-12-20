@@ -41,6 +41,9 @@ async function main() {
   const unknown = by('unknown');
   const closing = all.filter((n) => !isNew(n) && evaluate(n).bucket === 'pass' && ['closing', 'open'].includes(statusOf(n, today).key) && n.end && n.end <= L.addDays(today, 3));
 
+  // 청약홈 홈페이지엔 올라왔지만 API(가격·주택형)는 아직인 공고 — 다음 날 정식 반영 전에 먼저 알린다(한 번만)
+  const announced = new Set(delivery.pendingAnnounced ?? []);
+  const pending = (meta.crosscheck?.pending ?? []).filter((p) => p.end >= today && !announced.has(p.pblancNo));
   const owner = (process.env.GITHUB_REPOSITORY || '').split('/')[0];
   const lines = [];
   if (owner) lines.push(`@${owner} 새로 올라온 서울·경기 청약 공고입니다.\n`);
@@ -49,12 +52,16 @@ async function main() {
   if (pass.length) lines.push(`### 신규 · ${eok(DEFAULT_CAP)} 이하 ${pass.length}건\n${table(pass)}`);
   if (border.length) lines.push(`### 신규 · 경계(상한 초과 10% 이내 — 일부 세대는 상한 이하일 수 있음) ${border.length}건\n${table(border)}`);
   if (unknown.length) lines.push(`### 신규 · 가격 미확인(공고문 확인 필요) ${unknown.length}건\n${table(unknown)}`);
+  if (pending.length) {
+    const esc = (t) => String(t).replace(/\|/g, '/').replace(/([[\]])/g, '\\$1');
+    lines.push(`### 막 올라온 공고 (청약홈 게시 · 분양가 등 상세는 보통 다음 날 반영) ${pending.length}건\n| 지역 | 공고 | 유형 | 접수 |\n|---|---|---|---|\n${pending.map((p) => `| ${p.region} | ${p.url ? `[${esc(p.name)}](${p.url})` : esc(p.name)} | ${p.kind} | ${span(p.start, p.end)} |`).join('\n')}\n`);
+  }
   if (closing.length) lines.push(`### 3일 안에 마감 (기존 공고) ${closing.length}건\n${table(closing)}`);
   if (meta.validation?.warnings?.length) lines.push(`### ⚠ 점검 경고\n${meta.validation.warnings.map((w) => `- ${w}`).join('\n')}\n`);
   if (site) lines.push(`---\n전체 목록·필터: ${site}  ·  RSS: ${site}feed.xml`);
 
-  const count = pass.length + border.length + unknown.length;
-  const title = `청약 알림 ${today} — 신규 ${count}건 (${eok(DEFAULT_CAP)} 이하 ${pass.length})`;
+  const count = pass.length + border.length + unknown.length + pending.length;
+  const title = `청약 알림 ${today} — 신규 ${count}건 (${eok(DEFAULT_CAP)} 이하 ${pass.length}${pending.length ? ` · 막 올라옴 ${pending.length}` : ''})`;
   await mkdir(OUT, { recursive: true });
   await writeFile(path.join(OUT, 'digest.md'), `${lines.join('\n')}\n`);
   await writeFile(path.join(OUT, 'digest-title.txt'), title);

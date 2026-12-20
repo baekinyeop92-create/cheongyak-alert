@@ -11,6 +11,17 @@ export const NEXT_DIR = path.join(DATA_DIR, 'next');
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// 청약홈 API 는 매일 자정~01시에 하루치를 갈아 끼우며 0건·일부만 돌려준다. GitHub 예약 실행은 몇 시간씩 밀려
+// 이 시간대에 떨어지기도 한다(12/03 00:40 실행이 무순위·오피스텔 0건으로 경고 처리됨). 건너뛰지 않고 01:30 까지 기다렸다 수집한다.
+/** 23:50~01:30 KST 면 01:30 까지 남은 ms, 아니면 0 */
+export function refreshWaitMs(now = new Date()) {
+  const kst = new Date(now.getTime() + 9 * 3600 * 1000);
+  const min = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+  if (min >= 23 * 60 + 50) return ((24 * 60 - min) + 90) * 60 * 1000 - kst.getUTCSeconds() * 1000;
+  if (min < 90) return (90 - min) * 60 * 1000 - kst.getUTCSeconds() * 1000;
+  return 0;
+}
+
 export function addDays(iso, n) {
   const d = new Date(`${iso}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
