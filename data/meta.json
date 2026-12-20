@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "runAt": "2026-12-19T22:19:07.998Z",
+  "runAt": "2026-12-20T02:56:19.144Z",
   "today": "2026-12-20",
-  "prevRunAt": "2026-12-18T22:53:19.730Z",
+  "prevRunAt": "2026-12-19T22:19:07.998Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-19T22:19:07.998Z",
+  "lastSuccessAt": "2026-12-20T02:56:19.144Z",
   "lastSuccessToday": "2026-12-20",
   "sources": {
     "apt": {
@@ -135,6 +135,23 @@
     "unknown": 12,
     "over": 28,
     "activePass": 9
+  },
+  "crosscheck": {
+    "status": "ok",
+    "asOf": "2026-12-20",
+    "lastOkToday": "2026-12-20",
+    "months": [
+      "202611",
+      "202612",
+      "202701",
+      "202702"
+    ],
+    "checked": 85,
+    "matched": 83,
+    "excluded": 2,
+    "pending": [],
+    "missing": [],
+    "unverified": 0
   },
   "market": {
     "status": "ok",
@@ -1006,7 +1023,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-19T22:19:33.271Z",
+    "checkedAt": "2026-12-20T02:56:40.687Z",
     "warnings": []
   }
 }
