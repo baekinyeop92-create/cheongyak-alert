@@ -1,60 +1,68 @@
 {
   "version": 2,
-  "runAt": "2026-12-22T01:37:13.410Z",
+  "runAt": "2026-12-22T09:37:46.277Z",
   "today": "2026-12-22",
-  "prevRunAt": "2026-12-20T22:34:31.211Z",
+  "prevRunAt": "2026-12-22T01:37:13.410Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-20T22:34:31.211Z",
-  "lastSuccessToday": "2026-12-21",
+  "lastSuccessAt": "2026-12-22T09:37:46.277Z",
+  "lastSuccessToday": "2026-12-22",
   "sources": {
     "apt": {
       "label": "아파트",
-      "status": "error",
+      "status": "ok",
       "operation": "getAPTLttotPblancDetail",
-      "expected": 0,
-      "fetched": 0,
-      "pages": 1,
-      "inRegion": 0,
+      "expected": 2992,
+      "fetched": 2992,
+      "pages": 6,
+      "inRegion": 1159,
       "excluded": 0,
-      "inWindow": 0,
+      "inWindow": 75,
       "missing": 0,
       "windowStart": "2026-11-07",
-      "lastOkToday": "2026-12-21",
-      "lastGoodExpected": 2991,
-      "error": "API 총건수 0 (마지막 정상 2991) — 갱신 중·일시 장애로 보고 이번 수집은 건너뜀",
-      "dropSince": "2026-12-22T01:37:13.410Z"
+      "lastOkToday": "2026-12-22",
+      "lastGoodExpected": 2992,
+      "error": null,
+      "fill": {
+        "HOUSE_NM": 1,
+        "PBLANC_NO": 1,
+        "region": 1
+      }
     },
     "remndr": {
       "label": "무순위·잔여",
-      "status": "error",
+      "status": "ok",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 0,
-      "fetched": 0,
-      "pages": 1,
-      "inRegion": 0,
+      "expected": 1787,
+      "fetched": 1787,
+      "pages": 4,
+      "inRegion": 988,
       "excluded": 0,
-      "inWindow": 0,
+      "inWindow": 79,
       "missing": 0,
       "windowStart": "2026-11-07",
-      "lastOkToday": "2026-12-21",
-      "lastGoodExpected": 1785,
-      "error": "API 총건수 0 (마지막 정상 1785) — 갱신 중·일시 장애로 보고 이번 수집은 건너뜀",
-      "dropSince": "2026-12-22T01:37:13.410Z"
+      "lastOkToday": "2026-12-22",
+      "lastGoodExpected": 1787,
+      "error": null,
+      "fill": {
+        "HOUSE_NM": 1,
+        "PBLANC_NO": 1,
+        "region": 1
+      }
     },
     "opt": {
       "label": "임의공급",
       "status": "ok",
       "operation": "getOPTLttotPblancDetail",
-      "expected": 723,
-      "fetched": 723,
+      "expected": 724,
+      "fetched": 724,
       "pages": 2,
-      "inRegion": 513,
+      "inRegion": 514,
       "excluded": 0,
-      "inWindow": 77,
+      "inWindow": 78,
       "missing": 0,
       "windowStart": "2026-11-07",
       "lastOkToday": "2026-12-22",
-      "lastGoodExpected": 723,
+      "lastGoodExpected": 724,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -64,31 +72,35 @@
     },
     "urbty": {
       "label": "오피스텔·도시형",
-      "status": "error",
+      "status": "ok",
       "operation": "getUrbtyOfctlLttotPblancDetail",
-      "expected": 0,
-      "fetched": 0,
-      "pages": 1,
-      "inRegion": 0,
-      "excluded": 0,
-      "inWindow": 0,
+      "expected": 640,
+      "fetched": 640,
+      "pages": 2,
+      "inRegion": 438,
+      "excluded": 31,
+      "inWindow": 30,
       "missing": 0,
       "windowStart": "2026-11-07",
-      "lastOkToday": "2026-12-21",
+      "lastOkToday": "2026-12-22",
       "lastGoodExpected": 640,
-      "error": "API 총건수 0 (마지막 정상 640) — 갱신 중·일시 장애로 보고 이번 수집은 건너뜀",
-      "dropSince": "2026-12-22T01:37:13.410Z"
+      "error": null,
+      "fill": {
+        "HOUSE_NM": 1,
+        "PBLANC_NO": 1,
+        "region": 1
+      }
     },
     "lh": {
       "label": "LH 공고",
       "status": "ok",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 49,
-      "fetched": 49,
+      "expected": 51,
+      "fetched": 51,
       "pages": 4,
-      "inRegion": 49,
-      "excluded": 10,
-      "inWindow": 31,
+      "inRegion": 51,
+      "excluded": 11,
+      "inWindow": 32,
       "missing": 3,
       "windowStart": "2026-11-07",
       "lastOkToday": "2026-12-22",
@@ -96,12 +108,17 @@
     }
   },
   "price": {
-    "calls": 1,
+    "calls": 21,
     "empty": 0,
     "errors": 0
   },
   "warnings": [],
-  "newIds": [],
+  "newIds": [
+    "apt:2026000613:2026000613",
+    "remndr:2026910326:2026910326",
+    "opt:2026940275:2026940275",
+    "lh:0000061239"
+  ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
     "apt:mdl": "getAPTLttotPblancMdl",
@@ -114,18 +131,18 @@
   },
   "windowStart": "2026-11-07",
   "counts": {
-    "stored": 293,
-    "dup": 22,
-    "visible": 271,
-    "active": 9,
-    "pass": 229,
+    "stored": 297,
+    "dup": 23,
+    "visible": 274,
+    "active": 12,
+    "pass": 232,
     "border": 2,
     "unknown": 12,
     "over": 28,
-    "activePass": 9
+    "activePass": 12
   },
   "crosscheck": {
-    "status": "partial",
+    "status": "ok",
     "asOf": "2026-12-22",
     "lastOkToday": "2026-12-22",
     "months": [
@@ -135,24 +152,11 @@
       "202702"
     ],
     "checked": 86,
-    "matched": 81,
+    "matched": 84,
     "excluded": 2,
-    "pending": [
-      {
-        "pblancNo": "2026940275",
-        "houseManageNo": "2026940275",
-        "name": "고촌센트럴자이(15차)",
-        "region": "경기",
-        "secd": "11",
-        "start": "2026-12-23",
-        "end": "2026-12-23",
-        "kind": "임의공급",
-        "source": "opt",
-        "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940275&pblancNo=2026940275"
-      }
-    ],
+    "pending": [],
     "missing": [],
-    "unverified": 2
+    "unverified": 0
   },
   "market": {
     "status": "partial",
@@ -561,6 +565,30 @@
           "41597"
         ]
       },
+      "서울|동대문구": {
+        "n": 1360,
+        "bands": {
+          "s": {
+            "n": 752,
+            "m2": 1486
+          },
+          "m": {
+            "n": 458,
+            "m2": 1396
+          },
+          "l": {
+            "n": 150,
+            "m2": 1039
+          },
+          "all": {
+            "n": 1360,
+            "m2": 1486
+          }
+        },
+        "codes": [
+          "11230"
+        ]
+      },
       "경기|의왕시": {
         "n": 928,
         "bands": {
@@ -922,30 +950,6 @@
           "11710"
         ]
       },
-      "서울|동대문구": {
-        "n": 1360,
-        "bands": {
-          "s": {
-            "n": 752,
-            "m2": 1486
-          },
-          "m": {
-            "n": 458,
-            "m2": 1396
-          },
-          "l": {
-            "n": 150,
-            "m2": 1039
-          },
-          "all": {
-            "n": 1360,
-            "m2": 1486
-          }
-        },
-        "codes": [
-          "11230"
-        ]
-      },
       "경기|하남시": {
         "n": 1507,
         "bands": {
@@ -1000,13 +1004,9 @@
       "경기|남양주시"
     ]
   },
-  "status": "degraded",
+  "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-22T01:39:59.030Z",
-    "warnings": [
-      "아파트 수집 실패(error): API 총건수 0 (마지막 정상 2991) — 갱신 중·일시 장애로 보고 이번 수집은 건너뜀 — 이 소스의 이번 실행 신규 공고가 빠졌을 수 있음. 다음 실행이 2026-11-07 이후를 다시 훑습니다.",
-      "무순위·잔여 수집 실패(error): API 총건수 0 (마지막 정상 1785) — 갱신 중·일시 장애로 보고 이번 수집은 건너뜀 — 이 소스의 이번 실행 신규 공고가 빠졌을 수 있음. 다음 실행이 2026-11-07 이후를 다시 훑습니다.",
-      "오피스텔·도시형 수집 실패(error): API 총건수 0 (마지막 정상 640) — 갱신 중·일시 장애로 보고 이번 수집은 건너뜀 — 이 소스의 이번 실행 신규 공고가 빠졌을 수 있음. 다음 실행이 2026-11-07 이후를 다시 훑습니다."
-    ]
+    "checkedAt": "2026-12-22T09:38:42.978Z",
+    "warnings": []
   }
 }
