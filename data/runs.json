@@ -1499,5 +1499,24 @@
       "urbty": "ok",
       "lh": "error"
     }
+  },
+  {
+    "at": "2026-12-22T01:37:13.410Z",
+    "status": "degraded",
+    "event": "schedule",
+    "run": "https://github.com/baekinyeop92-create/cheongyak-alert/actions/runs/50946249592",
+    "new": 0,
+    "counts": {
+      "visible": 271,
+      "pass": 229,
+      "active": 9
+    },
+    "sources": {
+      "apt": "error",
+      "remndr": "error",
+      "opt": "ok",
+      "urbty": "error",
+      "lh": "ok"
+    }
   }
 ]
