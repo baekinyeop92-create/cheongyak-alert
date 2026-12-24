@@ -1,26 +1,26 @@
 {
   "version": 2,
-  "runAt": "2026-12-23T23:46:35.456Z",
-  "today": "2026-12-24",
-  "prevRunAt": "2026-12-22T23:53:16.987Z",
+  "runAt": "2026-12-24T23:36:13.145Z",
+  "today": "2026-12-25",
+  "prevRunAt": "2026-12-23T23:46:35.456Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-23T23:46:35.456Z",
-  "lastSuccessToday": "2026-12-24",
+  "lastSuccessAt": "2026-12-24T23:36:13.145Z",
+  "lastSuccessToday": "2026-12-25",
   "sources": {
     "apt": {
       "label": "아파트",
       "status": "ok",
       "operation": "getAPTLttotPblancDetail",
-      "expected": 2993,
-      "fetched": 2993,
+      "expected": 2996,
+      "fetched": 2996,
       "pages": 6,
-      "inRegion": 1160,
+      "inRegion": 1162,
       "excluded": 0,
-      "inWindow": 76,
+      "inWindow": 78,
       "missing": 0,
-      "windowStart": "2026-11-09",
-      "lastOkToday": "2026-12-24",
-      "lastGoodExpected": 2993,
+      "windowStart": "2026-11-10",
+      "lastOkToday": "2026-12-25",
+      "lastGoodExpected": 2996,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -32,16 +32,16 @@
       "label": "무순위·잔여",
       "status": "ok",
       "operation": "getRemndrLttotPblancDetail",
-      "expected": 1790,
-      "fetched": 1790,
+      "expected": 1791,
+      "fetched": 1791,
       "pages": 4,
-      "inRegion": 990,
+      "inRegion": 991,
       "excluded": 0,
-      "inWindow": 81,
+      "inWindow": 82,
       "missing": 0,
-      "windowStart": "2026-11-09",
-      "lastOkToday": "2026-12-24",
-      "lastGoodExpected": 1790,
+      "windowStart": "2026-11-10",
+      "lastOkToday": "2026-12-25",
+      "lastGoodExpected": 1791,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 78,
       "missing": 0,
-      "windowStart": "2026-11-09",
-      "lastOkToday": "2026-12-24",
+      "windowStart": "2026-11-10",
+      "lastOkToday": "2026-12-25",
       "lastGoodExpected": 724,
       "error": null,
       "fill": {
@@ -74,16 +74,16 @@
       "label": "오피스텔·도시형",
       "status": "ok",
       "operation": "getUrbtyOfctlLttotPblancDetail",
-      "expected": 640,
-      "fetched": 640,
+      "expected": 641,
+      "fetched": 641,
       "pages": 2,
-      "inRegion": 438,
+      "inRegion": 439,
       "excluded": 31,
-      "inWindow": 30,
+      "inWindow": 31,
       "missing": 0,
-      "windowStart": "2026-11-09",
-      "lastOkToday": "2026-12-24",
-      "lastGoodExpected": 640,
+      "windowStart": "2026-11-10",
+      "lastOkToday": "2026-12-25",
+      "lastGoodExpected": 641,
       "error": null,
       "fill": {
         "HOUSE_NM": 1,
@@ -93,30 +93,31 @@
     },
     "lh": {
       "label": "LH 공고",
-      "status": "error",
+      "status": "ok",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 0,
-      "fetched": 0,
-      "pages": 0,
-      "inRegion": 0,
-      "excluded": 0,
-      "inWindow": 0,
-      "missing": 0,
-      "windowStart": "2026-11-09",
-      "lastOkToday": "2026-12-22",
-      "error": "네트워크 실패: UND_ERR_CONNECT_TIMEOUT"
+      "expected": 52,
+      "fetched": 52,
+      "pages": 4,
+      "inRegion": 52,
+      "excluded": 12,
+      "inWindow": 32,
+      "missing": 3,
+      "windowStart": "2026-11-10",
+      "lastOkToday": "2026-12-25",
+      "error": null
     }
   },
   "price": {
-    "calls": 20,
+    "calls": 21,
     "empty": 0,
     "errors": 0
   },
   "warnings": [],
   "newIds": [
-    "apt:2026000651:2026000651",
-    "remndr:2026930052:2026930052",
-    "remndr:2026910327:2026910327"
+    "apt:2026000652:2026000652",
+    "apt:2026000608:2026000608",
+    "remndr:2026930054:2026930054",
+    "urbty:2026950104:2026950104"
   ],
   "opCache": {
     "apt": "getAPTLttotPblancDetail",
@@ -128,22 +129,22 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-11-09",
+  "windowStart": "2026-11-10",
   "counts": {
-    "stored": 300,
+    "stored": 304,
     "dup": 23,
-    "visible": 277,
+    "visible": 281,
     "active": 12,
-    "pass": 233,
+    "pass": 236,
     "border": 2,
     "unknown": 12,
-    "over": 30,
-    "activePass": 10
+    "over": 31,
+    "activePass": 9
   },
   "crosscheck": {
     "status": "ok",
-    "asOf": "2026-12-24",
-    "lastOkToday": "2026-12-24",
+    "asOf": "2026-12-25",
+    "lastOkToday": "2026-12-25",
     "months": [
       "202611",
       "202612",
@@ -151,34 +152,9 @@
       "202702"
     ],
     "checked": 91,
-    "matched": 87,
+    "matched": 89,
     "excluded": 2,
-    "pending": [
-      {
-        "pblancNo": "2026950104",
-        "houseManageNo": "2026950104",
-        "name": "선유 노블레르",
-        "region": "서울",
-        "secd": "02",
-        "start": "2026-12-29",
-        "end": "2027-01-05",
-        "kind": "오피스텔·도시형",
-        "source": "urbty",
-        "url": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950104&pblancNo=2026950104&houseSecd=02"
-      },
-      {
-        "pblancNo": "2026930054",
-        "houseManageNo": "2026930054",
-        "name": "동작 보라매역 프리센트",
-        "region": "서울",
-        "secd": "06",
-        "start": "2026-12-29",
-        "end": "2026-12-30",
-        "kind": "불법행위 재공급",
-        "source": "remndr",
-        "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930054&pblancNo=2026930054"
-      }
-    ],
+    "pending": [],
     "missing": [],
     "unverified": 0
   },
@@ -661,6 +637,30 @@
           "41630"
         ]
       },
+      "서울|서대문구": {
+        "n": 992,
+        "bands": {
+          "s": {
+            "n": 382,
+            "m2": 1768
+          },
+          "m": {
+            "n": 489,
+            "m2": 1439
+          },
+          "l": {
+            "n": 121,
+            "m2": 1098
+          },
+          "all": {
+            "n": 992,
+            "m2": 1483
+          }
+        },
+        "codes": [
+          "11410"
+        ]
+      },
       "서울|노원구": {
         "n": 3321,
         "bands": {
@@ -974,6 +974,30 @@
           "11710"
         ]
       },
+      "서울|동작구": {
+        "n": 796,
+        "bands": {
+          "s": {
+            "n": 309,
+            "m2": 2109
+          },
+          "m": {
+            "n": 380,
+            "m2": 1918
+          },
+          "l": {
+            "n": 107,
+            "m2": 1392
+          },
+          "all": {
+            "n": 796,
+            "m2": 1921
+          }
+        },
+        "codes": [
+          "11590"
+        ]
+      },
       "경기|하남시": {
         "n": 1507,
         "bands": {
@@ -1030,7 +1054,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-23T23:48:41.515Z",
+    "checkedAt": "2026-12-24T23:37:14.580Z",
     "warnings": []
   }
 }
