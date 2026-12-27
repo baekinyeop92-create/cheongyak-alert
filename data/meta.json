@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2026-12-26T22:51:35.313Z",
-  "today": "2026-12-27",
-  "prevRunAt": "2026-12-25T23:28:24.419Z",
+  "runAt": "2026-12-27T22:58:06.033Z",
+  "today": "2026-12-28",
+  "prevRunAt": "2026-12-26T22:51:35.313Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2026-12-26T22:51:35.313Z",
-  "lastSuccessToday": "2026-12-27",
+  "lastSuccessAt": "2026-12-27T22:58:06.033Z",
+  "lastSuccessToday": "2026-12-28",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 78,
       "missing": 0,
-      "windowStart": "2026-11-12",
-      "lastOkToday": "2026-12-27",
+      "windowStart": "2026-11-13",
+      "lastOkToday": "2026-12-28",
       "lastGoodExpected": 2996,
       "error": null,
       "fill": {
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 82,
       "missing": 0,
-      "windowStart": "2026-11-12",
-      "lastOkToday": "2026-12-27",
+      "windowStart": "2026-11-13",
+      "lastOkToday": "2026-12-28",
       "lastGoodExpected": 1791,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 78,
       "missing": 0,
-      "windowStart": "2026-11-12",
-      "lastOkToday": "2026-12-27",
+      "windowStart": "2026-11-13",
+      "lastOkToday": "2026-12-28",
       "lastGoodExpected": 724,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 31,
       "missing": 0,
-      "windowStart": "2026-11-12",
-      "lastOkToday": "2026-12-27",
+      "windowStart": "2026-11-13",
+      "lastOkToday": "2026-12-28",
       "lastGoodExpected": 641,
       "error": null,
       "fill": {
@@ -95,15 +95,15 @@
       "label": "LH 공고",
       "status": "ok",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 52,
-      "fetched": 52,
+      "expected": 51,
+      "fetched": 51,
       "pages": 4,
-      "inRegion": 52,
+      "inRegion": 51,
       "excluded": 12,
       "inWindow": 32,
       "missing": 3,
-      "windowStart": "2026-11-12",
-      "lastOkToday": "2026-12-27",
+      "windowStart": "2026-11-13",
+      "lastOkToday": "2026-12-28",
       "error": null
     }
   },
@@ -124,7 +124,7 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-11-12",
+  "windowStart": "2026-11-13",
   "counts": {
     "stored": 304,
     "dup": 23,
@@ -138,18 +138,31 @@
   },
   "crosscheck": {
     "status": "ok",
-    "asOf": "2026-12-27",
-    "lastOkToday": "2026-12-27",
+    "asOf": "2026-12-28",
+    "lastOkToday": "2026-12-28",
     "months": [
       "202611",
       "202612",
       "202701",
       "202702"
     ],
-    "checked": 81,
-    "matched": 80,
+    "checked": 80,
+    "matched": 78,
     "excluded": 1,
-    "pending": [],
+    "pending": [
+      {
+        "pblancNo": "2026910322",
+        "houseManageNo": "2026910322",
+        "name": "청계 노르웨이숲(15차)",
+        "region": "서울",
+        "secd": "04",
+        "start": "2027-01-04",
+        "end": "2027-01-05",
+        "kind": "무순위·잔여",
+        "source": "remndr",
+        "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910322&pblancNo=2026910322"
+      }
+    ],
     "missing": [],
     "unverified": 0
   },
@@ -282,32 +295,6 @@
         "codes": [
           "41271",
           "41273"
-        ]
-      },
-      "경기|용인시": {
-        "n": 6895,
-        "bands": {
-          "s": {
-            "n": 1809,
-            "m2": 984
-          },
-          "m": {
-            "n": 3329,
-            "m2": 824
-          },
-          "l": {
-            "n": 1757,
-            "m2": 650
-          },
-          "all": {
-            "n": 6895,
-            "m2": 779
-          }
-        },
-        "codes": [
-          "41461",
-          "41463",
-          "41465"
         ]
       },
       "서울|서초구": {
@@ -454,6 +441,32 @@
           "41281",
           "41285",
           "41287"
+        ]
+      },
+      "경기|용인시": {
+        "n": 6895,
+        "bands": {
+          "s": {
+            "n": 1809,
+            "m2": 984
+          },
+          "m": {
+            "n": 3329,
+            "m2": 824
+          },
+          "l": {
+            "n": 1757,
+            "m2": 650
+          },
+          "all": {
+            "n": 6895,
+            "m2": 779
+          }
+        },
+        "codes": [
+          "41461",
+          "41463",
+          "41465"
         ]
       },
       "경기|성남시": {
@@ -678,30 +691,6 @@
         },
         "codes": [
           "11350"
-        ]
-      },
-      "서울|양천구": {
-        "n": 938,
-        "bands": {
-          "s": {
-            "n": 317,
-            "m2": 1520
-          },
-          "m": {
-            "n": 487,
-            "m2": 1442
-          },
-          "l": {
-            "n": 134,
-            "m2": 1436
-          },
-          "all": {
-            "n": 938,
-            "m2": 1487
-          }
-        },
-        "codes": [
-          "11470"
         ]
       },
       "경기|광명시": {
@@ -1047,7 +1036,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2026-12-26T22:52:20.632Z",
+    "checkedAt": "2026-12-27T22:58:32.661Z",
     "warnings": []
   }
 }
