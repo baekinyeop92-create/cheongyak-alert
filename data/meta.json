@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "runAt": "2027-01-01T00:48:35.072Z",
-  "today": "2027-01-01",
-  "prevRunAt": "2026-12-31T00:30:44.150Z",
+  "runAt": "2027-01-02T00:49:23.228Z",
+  "today": "2027-01-02",
+  "prevRunAt": "2027-01-01T00:48:35.072Z",
   "firstRunAt": "2026-09-24T11:41:09.240Z",
-  "lastSuccessAt": "2027-01-01T00:48:35.072Z",
-  "lastSuccessToday": "2027-01-01",
+  "lastSuccessAt": "2027-01-02T00:49:23.228Z",
+  "lastSuccessToday": "2027-01-02",
   "sources": {
     "apt": {
       "label": "아파트",
@@ -18,8 +18,8 @@
       "excluded": 0,
       "inWindow": 83,
       "missing": 0,
-      "windowStart": "2026-11-17",
-      "lastOkToday": "2027-01-01",
+      "windowStart": "2026-11-18",
+      "lastOkToday": "2027-01-02",
       "lastGoodExpected": 3001,
       "error": null,
       "fill": {
@@ -39,8 +39,8 @@
       "excluded": 0,
       "inWindow": 83,
       "missing": 0,
-      "windowStart": "2026-11-17",
-      "lastOkToday": "2027-01-01",
+      "windowStart": "2026-11-18",
+      "lastOkToday": "2027-01-02",
       "lastGoodExpected": 1794,
       "error": null,
       "fill": {
@@ -60,8 +60,8 @@
       "excluded": 0,
       "inWindow": 78,
       "missing": 0,
-      "windowStart": "2026-11-17",
-      "lastOkToday": "2027-01-01",
+      "windowStart": "2026-11-18",
+      "lastOkToday": "2027-01-02",
       "lastGoodExpected": 724,
       "error": null,
       "fill": {
@@ -81,8 +81,8 @@
       "excluded": 31,
       "inWindow": 31,
       "missing": 0,
-      "windowStart": "2026-11-17",
-      "lastOkToday": "2027-01-01",
+      "windowStart": "2026-11-18",
+      "lastOkToday": "2027-01-02",
       "lastGoodExpected": 641,
       "error": null,
       "fill": {
@@ -93,18 +93,18 @@
     },
     "lh": {
       "label": "LH 공고",
-      "status": "ok",
+      "status": "error",
       "operation": "lhLeaseNoticeInfo1",
-      "expected": 54,
-      "fetched": 54,
-      "pages": 4,
-      "inRegion": 54,
-      "excluded": 12,
-      "inWindow": 35,
-      "missing": 3,
-      "windowStart": "2026-11-17",
+      "expected": 0,
+      "fetched": 0,
+      "pages": 0,
+      "inRegion": 0,
+      "excluded": 0,
+      "inWindow": 0,
+      "missing": 0,
+      "windowStart": "2026-11-18",
       "lastOkToday": "2027-01-01",
-      "error": null
+      "error": "네트워크 실패: UND_ERR_CONNECT_TIMEOUT"
     }
   },
   "price": {
@@ -124,7 +124,7 @@
     "urbty": "getUrbtyOfctlLttotPblancDetail",
     "urbty:mdl": "getUrbtyOfctlLttotPblancMdl"
   },
-  "windowStart": "2026-11-17",
+  "windowStart": "2026-11-18",
   "counts": {
     "stored": 313,
     "dup": 25,
@@ -138,8 +138,8 @@
   },
   "crosscheck": {
     "status": "ok",
-    "asOf": "2027-01-01",
-    "lastOkToday": "2027-01-01",
+    "asOf": "2027-01-02",
+    "lastOkToday": "2027-01-02",
     "months": [
       "202612",
       "202701",
@@ -233,30 +233,6 @@
         },
         "codes": [
           "11110"
-        ]
-      },
-      "경기|시흥시": {
-        "n": 2739,
-        "bands": {
-          "s": {
-            "n": 1099,
-            "m2": 446
-          },
-          "m": {
-            "n": 1486,
-            "m2": 659
-          },
-          "l": {
-            "n": 154,
-            "m2": 511
-          },
-          "all": {
-            "n": 2739,
-            "m2": 588
-          }
-        },
-        "codes": [
-          "41390"
         ]
       },
       "경기|안산시": {
@@ -557,6 +533,30 @@
           "41430"
         ]
       },
+      "경기|시흥시": {
+        "n": 2739,
+        "bands": {
+          "s": {
+            "n": 1099,
+            "m2": 446
+          },
+          "m": {
+            "n": 1486,
+            "m2": 659
+          },
+          "l": {
+            "n": 154,
+            "m2": 511
+          },
+          "all": {
+            "n": 2739,
+            "m2": 588
+          }
+        },
+        "codes": [
+          "41390"
+        ]
+      },
       "경기|평택시": {
         "n": 3603,
         "bands": {
@@ -848,30 +848,6 @@
           "11620"
         ]
       },
-      "서울|중구": {
-        "n": 272,
-        "bands": {
-          "s": {
-            "n": 135,
-            "m2": 1869
-          },
-          "m": {
-            "n": 97,
-            "m2": 1920
-          },
-          "l": {
-            "n": 40,
-            "m2": 1615
-          },
-          "all": {
-            "n": 272,
-            "m2": 1793
-          }
-        },
-        "codes": [
-          "11140"
-        ]
-      },
       "서울|구로구": {
         "n": 1259,
         "bands": {
@@ -894,6 +870,30 @@
         },
         "codes": [
           "11530"
+        ]
+      },
+      "서울|중구": {
+        "n": 272,
+        "bands": {
+          "s": {
+            "n": 135,
+            "m2": 1869
+          },
+          "m": {
+            "n": 97,
+            "m2": 1920
+          },
+          "l": {
+            "n": 40,
+            "m2": 1615
+          },
+          "all": {
+            "n": 272,
+            "m2": 1793
+          }
+        },
+        "codes": [
+          "11140"
         ]
       },
       "서울|송파구": {
@@ -998,7 +998,7 @@
   },
   "status": "ok",
   "validation": {
-    "checkedAt": "2027-01-01T00:51:05.994Z",
+    "checkedAt": "2027-01-02T00:51:03.068Z",
     "warnings": []
   }
 }
